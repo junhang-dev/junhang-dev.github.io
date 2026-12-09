@@ -2,6 +2,21 @@
 // src/pages/posts/<slug>.md (한국어)와 src/pages/en/posts/<slug>.md (영어)를 만듭니다.
 export const posts = [
   {
+    slug: '07-ml-objective-and-utility-modeling',
+    category: 'Architecture',
+    date: '2026.12.09',
+    ko: {
+      title: '오프라인 AUC는 올랐는데, 왜 서비스 매출은 떨어졌을까?',
+      summary:
+        '대리 지표의 심슨의 역설, 비즈니스 문제 완화(Problem Relaxation), 그리고 사건 예측을 넘어 효용 모델링(Utility Modeling)으로',
+    },
+    en: {
+      title: 'Offline AUC Went Up—So Why Did Revenue Drop?',
+      summary:
+        'Proxy metric traps, Simpson’s paradox, business problem relaxation, and moving from event prediction to system utility modeling',
+    },
+  },
+  {
     slug: '06-two-sided-matching-market',
     category: 'Architecture',
     date: '2026.12.09',

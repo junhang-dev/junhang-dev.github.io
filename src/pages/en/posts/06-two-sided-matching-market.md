@@ -112,7 +112,7 @@ When first exploring two-sided matching systems, deep cross-networks and real-ti
 
 Single-sided recommenders solve an **inference problem over user taste**. Two-sided matching engines solve a **control problem over finite, mutual human attention**.
 
-Still, Stage 2's ranker has to optimize *something*. Why does boosting swipe or match counts—and even offline AUC—so often correlate with worse long-term retention after launch? In **Part 2**, I will unpack proxy metric failure, business problem relaxation, and how teams align training objectives with true ecosystem **utility modeling**.
+Still, Stage 2's ranker has to optimize *something*. Why does boosting swipe or match counts—and even offline AUC—so often correlate with worse long-term retention after launch? In [Part 2 (Offline AUC Went Up—So Why Did Revenue Drop?)](/en/posts/07-ml-objective-and-utility-modeling/), I unpack proxy metric failure, business problem relaxation, and how teams align training objectives with true ecosystem **utility modeling**.
 
 ---
 
