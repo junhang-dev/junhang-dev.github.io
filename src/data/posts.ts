@@ -2,6 +2,21 @@
 // src/pages/posts/<slug>.md (한국어)와 src/pages/en/posts/<slug>.md (영어)를 만듭니다.
 export const posts = [
   {
+    slug: '06-two-sided-matching-market',
+    category: 'Architecture',
+    date: '2026.12.09',
+    ko: {
+      title: '데이팅 앱은 왜 넷플릭스 추천 알고리즘을 그대로 쓸 수 없을까?',
+      summary:
+        '양방향 결합 확률, 인기 쏠림 붕괴(Popularity Collapse), 선택 편향 분리, 그리고 경합하는 관심을 배분하는 수급 제어 아키텍처',
+    },
+    en: {
+      title: "Why Can't a Dating App Just Use Netflix's Recommender?",
+      summary:
+        'Reciprocal probability, popularity collapse, selectivity bias, and controlling rivalrous attention in two-sided matching markets',
+    },
+  },
+  {
     slug: '05-physical-ai-manufacturing-vs-plants',
     category: 'Industrial AI',
     date: '2026.11.11',

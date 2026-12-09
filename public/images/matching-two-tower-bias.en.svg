@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="100%" height="100%">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; }
+      .box-u { fill: #f3f4f6; }
+      .box-u-main { fill: #f3f4f6; stroke: #4b5563; stroke-width: 1.4; }
+      .box-p { fill: #e5e7eb; }
+      .box-p-main { fill: #e5e7eb; stroke: #374151; stroke-width: 1.4; }
+      .box-bias { fill: #ecfdf5; stroke: #059669; stroke-width: 1.4; }
+      .conn { stroke: #374151; stroke-width: 1.4; fill: none; }
+      .ttl { font-family: -apple-system, BlinkMacSystemFont, "Inter", Arial, sans-serif; font-size: 16px; font-weight: 700; fill: #111827; }
+      .main-lbl { font-family: -apple-system, BlinkMacSystemFont, "Inter", Arial, sans-serif; font-size: 16px; font-weight: 700; fill: #111827; }
+      .node-lbl { font-family: -apple-system, BlinkMacSystemFont, "Inter", Arial, sans-serif; font-size: 13px; font-weight: 600; fill: #1f2937; }
+      .sub-lbl { font-family: -apple-system, BlinkMacSystemFont, "Inter", Arial, sans-serif; font-size: 11px; font-weight: 500; fill: #4b5563; }
+      .bias-lbl { font-family: -apple-system, BlinkMacSystemFont, "Inter", Arial, sans-serif; font-size: 12px; font-weight: 700; fill: #047857; }
+      .out-lbl { font-family: -apple-system, BlinkMacSystemFont, "Inter", Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #111827; }
+    </style>
+    <marker id="ar-en" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#374151" />
+    </marker>
+  </defs>
+
+  <rect width="960" height="400" class="bg" stroke="#e5e7eb" stroke-width="1" />
+  <text x="480" y="34" text-anchor="middle" class="ttl">Decoupling Selectivity Bias &amp; Latent Attractiveness in Two-Tower Matching</text>
+
+  <text x="480" y="72" text-anchor="middle" class="out-lbl">Reciprocal Score  =  P(A → B) × P(B → A)</text>
+  <line x1="480" y1="126" x2="480" y2="84" class="conn" marker-end="url(#ar-en)" />
+
+  <circle cx="480" cy="144" r="17" fill="#ffffff" stroke="#059669" stroke-width="2.2" />
+  <line x1="468" y1="132" x2="492" y2="156" stroke="#059669" stroke-width="2" />
+  <line x1="492" y1="132" x2="468" y2="156" stroke="#059669" stroke-width="2" />
+
+  <rect x="135" y="123" width="210" height="42" rx="2" class="box-u" />
+  <text x="240" y="149" text-anchor="middle" class="node-lbl">User A Embedding</text>
+  <line x1="345" y1="144" x2="455" y2="144" class="conn" marker-end="url(#ar-en)" />
+
+  <rect x="615" y="123" width="210" height="42" rx="2" class="box-p" />
+  <text x="720" y="149" text-anchor="middle" class="node-lbl">Peer B Embedding</text>
+  <line x1="615" y1="144" x2="505" y2="144" class="conn" marker-end="url(#ar-en)" />
+
+  <rect x="75" y="198" width="330" height="58" rx="2" class="box-u-main" />
+  <text x="240" y="233" text-anchor="middle" class="main-lbl">User Tower (Sender)</text>
+  <line x1="240" y1="198" x2="240" y2="171" class="conn" marker-end="url(#ar-en)" />
+
+  <rect x="555" y="198" width="330" height="58" rx="2" class="box-p-main" />
+  <text x="720" y="233" text-anchor="middle" class="main-lbl">Peer Tower (Receiver)</text>
+  <line x1="720" y1="198" x2="720" y2="171" class="conn" marker-end="url(#ar-en)" />
+
+  <!-- LEFT INPUTS -->
+  <rect x="42" y="294" width="128" height="44" rx="2" class="box-u" />
+  <text x="106" y="320" text-anchor="middle" class="node-lbl">User Latent &amp; Bio</text>
+  <line x1="106" y1="294" x2="155" y2="262" class="conn" marker-end="url(#ar-en)" />
+
+  <rect x="180" y="294" width="120" height="44" rx="2" class="box-u" />
+  <text x="240" y="320" text-anchor="middle" class="node-lbl">Action Sequences</text>
+  <line x1="240" y1="294" x2="240" y2="262" class="conn" marker-end="url(#ar-en)" />
+
+  <rect x="310" y="294" width="142" height="52" rx="2" class="box-bias" />
+  <text x="381" y="317" text-anchor="middle" class="bias-lbl">Selectivity Bias Term</text>
+  <text x="381" y="335" text-anchor="middle" class="sub-lbl">(90% vs. 3% Like Rate)</text>
+  <line x1="381" y1="294" x2="328" y2="262" class="conn" marker-end="url(#ar-en)" />
+
+  <!-- RIGHT INPUTS -->
+  <rect x="508" y="294" width="142" height="52" rx="2" class="box-bias" />
+  <text x="579" y="317" text-anchor="middle" class="bias-lbl">Latent Attractiveness</text>
+  <text x="579" y="335" text-anchor="middle" class="sub-lbl">&amp; Reply Capacity Term</text>
+  <line x1="579" y1="294" x2="632" y2="262" class="conn" marker-end="url(#ar-en)" />
+
+  <rect x="660" y="294" width="120" height="44" rx="2" class="box-p" />
+  <text x="720" y="320" text-anchor="middle" class="node-lbl">Action Sequences</text>
+  <line x1="720" y1="294" x2="720" y2="262" class="conn" marker-end="url(#ar-en)" />
+
+  <rect x="790" y="294" width="128" height="44" rx="2" class="box-p" />
+  <text x="854" y="320" text-anchor="middle" class="node-lbl">Peer Latent &amp; Bio</text>
+  <line x1="854" y1="294" x2="805" y2="262" class="conn" marker-end="url(#ar-en)" />
+
+  <text x="480" y="378" text-anchor="middle" class="sub-lbl">Note: Not all Like=1 labels carry equal weight — isolating sender selectivity prevents overfitting to low-selectivity swipe patterns.</text>
+</svg>

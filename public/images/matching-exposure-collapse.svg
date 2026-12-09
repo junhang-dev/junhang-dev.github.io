@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 390" width="100%" height="100%">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; }
+      .axis { stroke: #1f2937; stroke-width: 2; stroke-linecap: round; }
+      .grid { stroke: #e5e7eb; stroke-width: 1; stroke-dasharray: 4 4; }
+      .curve-bad { fill: none; stroke: #00c980; stroke-width: 3.5; stroke-linecap: round; }
+      .curve-ghost { fill: none; stroke: #d1d5db; stroke-width: 2.5; stroke-dasharray: 6 4; stroke-linecap: round; }
+      .curve-good { fill: none; stroke: #00c980; stroke-width: 3.5; stroke-linecap: round; }
+      .arrow { stroke: #374151; stroke-width: 1.5; fill: none; }
+      .ttl { font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", sans-serif; font-size: 16px; font-weight: 700; fill: #111827; }
+      .ax { font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", sans-serif; font-size: 12px; font-weight: 600; fill: #4b5563; }
+      .lbl { font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", sans-serif; font-size: 12.5px; font-weight: 500; fill: #1f2937; }
+      .lbl-sub { font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", sans-serif; font-size: 11.5px; font-weight: 500; fill: #6b7280; }
+      .lbl-emph { font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", sans-serif; font-size: 12.5px; font-weight: 700; fill: #059669; }
+      .cap { font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", sans-serif; font-size: 15px; font-weight: 700; fill: #111827; }
+    </style>
+    <marker id="ah" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#374151" />
+    </marker>
+  </defs>
+
+  <rect width="960" height="390" class="bg" stroke="#e5e7eb" stroke-width="1" />
+  <text x="480" y="34" text-anchor="middle" class="ttl">노출 배분 제약 여부에 따른 양방향 매칭 시장의 수급 분포 비교</text>
+
+  <!-- LEFT PANEL -->
+  <g transform="translate(80, 65)">
+    <line x1="0" y1="60" x2="340" y2="60" class="grid" />
+    <line x1="0" y1="150" x2="340" y2="150" class="grid" />
+    <line x1="0" y1="10" x2="0" y2="230" class="axis" />
+    <line x1="0" y1="230" x2="345" y2="230" class="axis" />
+
+    <!-- Capacity ceiling line -->
+    <line x1="0" y1="125" x2="340" y2="125" stroke="#9ca3af" stroke-width="1.4" stroke-dasharray="5 4" />
+    <text x="336" y="118" text-anchor="end" class="lbl-sub">인간 응답 한계 (Capacity Cap)</text>
+
+    <!-- Power-law collapse curve -->
+    <path d="M 10 22 C 26 24, 42 150, 82 200 C 125 224, 210 227, 332 228" class="curve-bad" />
+
+    <!-- Annotations Left -->
+    <line x1="65" y1="45" x2="30" y2="34" class="arrow" marker-end="url(#ah)" />
+    <text x="72" y="42" class="lbl">상위 1~5% 프로필에 좋아요 폭주</text>
+    <text x="72" y="58" class="lbl-sub">(응답 피로·처리 불능 → 이탈)</text>
+
+    <line x1="215" y1="185" x2="215" y2="218" class="arrow" marker-end="url(#ah)" />
+    <text x="215" y="168" text-anchor="middle" class="lbl">대다수 유저 노출 고갈 구간</text>
+    <text x="215" y="182" text-anchor="middle" class="lbl-sub">(매칭 0건 → 시장 유동성 붕괴)</text>
+
+    <!-- Axis labels -->
+    <text x="-12" y="18" text-anchor="end" class="ax">노출·인바운드</text>
+    <text x="-12" y="33" text-anchor="end" class="ax">집중도</text>
+    <text x="340" y="252" text-anchor="end" class="ax">유저 매력도·활성도 순위 (상위 → 하위)</text>
+
+    <text x="172" y="288" text-anchor="middle" class="cap">[무제약 단방향/확률 곱 랭킹]</text>
+  </g>
+
+  <!-- RIGHT PANEL -->
+  <g transform="translate(530, 65)">
+    <line x1="0" y1="60" x2="340" y2="60" class="grid" />
+    <line x1="0" y1="150" x2="340" y2="150" class="grid" />
+    <line x1="0" y1="10" x2="0" y2="230" class="axis" />
+    <line x1="0" y1="230" x2="345" y2="230" class="axis" />
+
+    <!-- Capacity ceiling line -->
+    <line x1="0" y1="125" x2="340" y2="125" stroke="#9ca3af" stroke-width="1.4" stroke-dasharray="5 4" />
+    <text x="336" y="118" text-anchor="end" class="lbl-sub">응답 가능 상한선 내 억제</text>
+
+    <!-- Ghost naive curve -->
+    <path d="M 10 22 C 26 24, 42 150, 82 200 C 125 224, 210 227, 332 228" class="curve-ghost" />
+
+    <!-- Balanced matching curve -->
+    <path d="M 10 132 C 60 135, 130 148, 210 165 C 265 177, 305 186, 334 194" class="curve-good" />
+
+    <!-- Annotations Right -->
+    <line x1="65" y1="88" x2="36" y2="124" class="arrow" marker-end="url(#ah)" />
+    <text x="72" y="84" class="lbl">상위권 초과 노출 스로틀링</text>
+    <text x="72" y="100" class="lbl-sub">(인바운드 폭주 제어)</text>
+
+    <line x1="230" y1="205" x2="230" y2="176" class="arrow" marker-end="url(#ah)" />
+    <text x="230" y="218" text-anchor="middle" class="lbl-emph">전 구간 매칭 유동성·탐색 기회 확보</text>
+
+    <!-- Axis labels -->
+    <text x="-12" y="18" text-anchor="end" class="ax">노출·인바운드</text>
+    <text x="-12" y="33" text-anchor="end" class="ax">집중도</text>
+    <text x="340" y="252" text-anchor="end" class="ax">유저 매력도·활성도 순위 (상위 → 하위)</text>
+
+    <text x="172" y="288" text-anchor="middle" class="cap">[노출 균형 기반 양방향 매칭]</text>
+  </g>
+</svg>
