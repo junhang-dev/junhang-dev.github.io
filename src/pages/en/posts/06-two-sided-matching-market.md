@@ -37,7 +37,7 @@ Drop that logic into a dating app or a marketplace like Airbnb, and two structur
 A common first fix engineers try is simply replacing the ranking score with $P(A \to B) \times P(B \to A)$. In production, however, naive probability multiplication still triggers **Popularity Collapse**. Because profiles in the top 1–5% earn exceptionally high $P(A \to B)$ across nearly the entire user pool, their product scores remain systematically higher than tail profiles—even when they already sit far past their human reply ceiling. Once inbound volume crosses that capacity cap, offline match probability and real-world conversation rates diverge sharply.
 
 <figure>
-  <img src="/images/matching-exposure-collapse.en.svg" alt="Exposure Distribution With vs. Without Marketplace Balancing" loading="lazy" />
+  <img src="/images/matching-exposure-collapse.en.svg" alt="Exposure Distribution With vs. Without Marketplace Balancing" />
   <figcaption>Figure 1. Popularity collapse under unconstrained ranking (left) vs. capacity-aware exposure balancing across the user pool (right)</figcaption>
 </figure>
 
@@ -70,7 +70,7 @@ Switching to a Two-Tower network does not automatically produce calibrated prefe
 Both actions log `like = 1` in the interaction table. If the model treats those labels as equal ground truth without decoupling **outgoing selectivity bias** from **peer latent attractiveness**, training loss gets dominated by noisy high-volume swipers while high-precision signals from selective users get drowned out.
 
 <figure>
-  <img src="/images/matching-two-tower-bias.en.svg" alt="Decoupling Selectivity Bias and Latent Attractiveness in Two-Tower Matching" loading="lazy" />
+  <img src="/images/matching-two-tower-bias.en.svg" alt="Decoupling Selectivity Bias and Latent Attractiveness in Two-Tower Matching" />
   <figcaption>Figure 2. Separating sender selectivity bias from receiver attractiveness and reply capacity inside a Two-Tower matching model</figcaption>
 </figure>
 
@@ -83,14 +83,14 @@ Production systems also have to reconcile the gap between **stated preferences**
 Scoring every possible pair ($N \times N$) across tens of millions of active users in real time is computationally impossible. Instead, production matching systems split latency budget and marketplace governance across a **three-stage funnel**.
 
 <figure>
-  <img src="/images/matching-three-stage-funnel.en.svg" alt="Three-Stage Two-Sided Matching Funnel" loading="lazy" />
+  <img src="/images/matching-three-stage-funnel.en.svg" alt="Three-Stage Two-Sided Matching Funnel" />
   <figcaption>Figure 3. Splitting millisecond retrieval and real-time reciprocal ranking (Stages 1–2) from global marketplace balancing (Stage 3)</figcaption>
 </figure>
 
-### Stage 1 · Retrieval (Millions $\to$ Thousands)
+### Stage 1 · Retrieval (Millions → Thousands)
 Geospatial indexing, hard constraints (age range, language, blocklists), and Approximate Nearest Neighbor (ANN) search over cached Two-Tower embeddings prune the global pool down to a few thousand candidates per user in milliseconds.
 
-### Stage 2 · Two-Sided Ranking (Thousands $\to$ Tens)
+### Stage 2 · Two-Sided Ranking (Thousands → Tens)
 Freshness dominates here. Three-day-old batch profile summaries cannot tell you whether a candidate opened the app two minutes ago and is actively replying. As Hyperconnect demonstrated with its Apache Flink real-time stream-join architecture, combining live session events with long-term embeddings lets GBDTs, cross-networks, or reciprocal models (such as CUPID) score **$P(A \to B) \times P(B \to A)$** alongside expected conversation quality—calibrated for selectivity bias.
 
 ### Stage 3 · Marketplace Balancing (The Global Controller)
@@ -119,6 +119,7 @@ Still, Stage 2's ranker has to optimize *something*. Why does boosting swipe or 
 ### References & Primary Sources
 * Hyperconnect Tech Blog, [Beyond Collaborative Filtering: ML Modeling at Hyperconnect AI](https://hyperconnect.github.io/2024/10/21/beyond-collaborative-filtering.html)
 * Hyperconnect Tech Blog, [Inside Azar's Recommendation Model (CUPID)](https://hyperconnect.github.io/2024/11/19/azar-recommendation-model.html)
+* Hyperconnect AI (ICDM Workshops 2024 Oral), [CUPID: A Real-Time Session-Based Reciprocal Recommendation System](https://arxiv.org/abs/2410.18087)
 * Hyperconnect Tech Blog, [Building a Flink-Based Real-Time Stream Join Service for AI Recommendations](https://hyperconnect.github.io/2025/06/11/azar-flink-real-time-stream-join-service.html)
 * Airbnb Engineering, [Airbnb Engineering and Data Science at KDD](https://medium.com/airbnb-engineering/airbnb-engineering-and-data-science-at-kdd-2018-1f53a97b896e)
 * Tinder Tech Blog, [Meet the Tinder Machine Learning Team](https://medium.com/tinder/meet-the-tinder-machine-learning-team-carlos-gutierrez-742b8e2d749f)
