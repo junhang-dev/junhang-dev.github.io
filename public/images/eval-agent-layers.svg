@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 278" width="100%">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; }
+      .box { fill: #f3f4f6; stroke: #4b5563; stroke-width: 1.4; }
+      .box-g { fill: #ecfdf5; stroke: #059669; stroke-width: 1.6; }
+      .box-d { fill: #e5e7eb; stroke: #374151; stroke-width: 1.5; }
+      .conn { stroke: #374151; stroke-width: 1.5; fill: none; }
+      .h { font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", sans-serif; font-size: 13px; font-weight: 700; fill: #111827; }
+      .hg { font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", sans-serif; font-size: 13px; font-weight: 700; fill: #047857; }
+      .s { font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", sans-serif; font-size: 12px; font-weight: 500; fill: #4b5563; }
+    </style>
+    <marker id="al" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#374151" />
+    </marker>
+  </defs>
+
+  <rect width="760" height="278" class="bg" />
+
+  <!-- Left Input -->
+  <rect x="20" y="96" width="144" height="86" rx="3" class="box" />
+  <text x="92" y="133" text-anchor="middle" class="h">현업 대표 질의셋</text>
+  <text x="92" y="155" text-anchor="middle" class="s">경계 · 모호 사례 포함</text>
+
+  <line x1="164" y1="139" x2="210" y2="62" class="conn" marker-end="url(#al)" />
+  <line x1="164" y1="139" x2="210" y2="139" class="conn" marker-end="url(#al)" />
+  <line x1="164" y1="139" x2="210" y2="216" class="conn" marker-end="url(#al)" />
+
+  <!-- Center 3 Layers -->
+  <rect x="214" y="30" width="318" height="62" rx="3" class="box" />
+  <text x="373" y="55" text-anchor="middle" class="h">Layer 1 · Retrieval (검색 적중)</text>
+  <text x="373" y="76" text-anchor="middle" class="s">Top-K 후보 내 근거 문서 포함 · 리랭킹 비교</text>
+
+  <rect x="214" y="108" width="318" height="62" rx="3" class="box" />
+  <text x="373" y="133" text-anchor="middle" class="h">Layer 2 · Grounding &amp; Abstention</text>
+  <text x="373" y="154" text-anchor="middle" class="s">출처 대조 검증 · 조건 부족 시 재질문/보류</text>
+
+  <rect x="214" y="186" width="318" height="62" rx="3" class="box-g" />
+  <text x="373" y="211" text-anchor="middle" class="hg">Layer 3 · Judge &amp; Repeat Stability</text>
+  <text x="373" y="232" text-anchor="middle" class="s">정책 Pass/Fail · 반복 실행 일관성 · 응답 지연</text>
+
+  <line x1="532" y1="62" x2="578" y2="132" class="conn" marker-end="url(#al)" />
+  <line x1="532" y1="139" x2="578" y2="139" class="conn" marker-end="url(#al)" />
+  <line x1="532" y1="216" x2="578" y2="146" class="conn" marker-end="url(#al)" />
+
+  <!-- Right Output -->
+  <rect x="582" y="88" width="158" height="102" rx="3" class="box-d" />
+  <text x="661" y="124" text-anchor="middle" class="h">실패 유형 분류</text>
+  <text x="661" y="146" text-anchor="middle" class="s">아키텍처 선택 근거</text>
+  <text x="661" y="166" text-anchor="middle" class="hg">&amp; 배포 회귀 게이트</text>
+</svg>

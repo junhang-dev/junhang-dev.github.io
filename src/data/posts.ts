@@ -2,6 +2,36 @@
 // src/pages/posts/<slug>.md (한국어)와 src/pages/en/posts/<slug>.md (영어)를 만듭니다.
 export const posts = [
   {
+    slug: '09-llm-eval-without-ground-truth',
+    category: 'Architecture',
+    date: '2026.12.09',
+    ko: {
+      title: '데이터도 정답도 없는 LLM, 프로덕션 팀은 어떻게 평가하는가?',
+      summary:
+        '정책 우선(Policy-First) 합의 루프, LLM-as-a-Judge 60%→84% 보정, 그리고 RAG·에이전트 다층 회귀 평가',
+    },
+    en: {
+      title: 'No Ground Truth, No Clean Dataset: How Production Teams Evaluate Open-Ended LLMs',
+      summary:
+        'Policy-first alignment loops, calibrating LLM-as-a-Judge from 60% to 84% agreement, and layered agent regression evals',
+    },
+  },
+  {
+    slug: '08-noisy-labels-and-data-integrity',
+    category: 'Architecture',
+    date: '2026.12.09',
+    ko: {
+      title: '라벨이 거짓말을 할 때: Noisy Labels, 희소 이벤트, 그리고 비대칭 오류 비용',
+      summary:
+        '전이 행렬(Transition Matrix)과 오교정 방어, 침묵의 엔티티 매핑 버그, 그리고 희소 이벤트를 위한 HITL 데이터 플라이휠',
+    },
+    en: {
+      title: 'When Your Labels Lie: Noisy Labels, Rare Events, and Asymmetric Error Costs',
+      summary:
+        'On-the-fly noise transition matrices, silent entity-linkage corruption, directional cost matrices, and HITL data flywheels',
+    },
+  },
+  {
     slug: '07-ml-objective-and-utility-modeling',
     category: 'Architecture',
     date: '2026.12.09',

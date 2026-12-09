@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 246" width="100%">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; }
+      .box { fill: #f3f4f6; stroke: #4b5563; stroke-width: 1.4; }
+      .box-g { fill: #ecfdf5; stroke: #059669; stroke-width: 1.6; }
+      .box-d { fill: #e5e7eb; stroke: #374151; stroke-width: 1.5; }
+      .conn { stroke: #374151; stroke-width: 1.5; fill: none; }
+      .conn-g { stroke: #059669; stroke-width: 1.6; fill: none; }
+      .h { font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", sans-serif; font-size: 13px; font-weight: 700; fill: #111827; }
+      .hg { font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", sans-serif; font-size: 13px; font-weight: 700; fill: #047857; }
+      .s { font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", sans-serif; font-size: 12px; font-weight: 500; fill: #4b5563; }
+    </style>
+    <marker id="af" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#374151" />
+    </marker>
+    <marker id="af-g" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#059669" />
+    </marker>
+  </defs>
+
+  <rect width="760" height="246" class="bg" />
+
+  <rect x="20" y="34" width="162" height="72" rx="3" class="box" />
+  <text x="101" y="65" text-anchor="middle" class="h">비지도 · 룰 스크리닝</text>
+  <text x="101" y="86" text-anchor="middle" class="s">라벨 0건 콜드스타트</text>
+  <line x1="182" y1="70" x2="203" y2="70" class="conn" marker-end="url(#af)" />
+
+  <rect x="206" y="34" width="162" height="72" rx="3" class="box" />
+  <text x="287" y="65" text-anchor="middle" class="h">불확실 샘플 우선 추출</text>
+  <text x="287" y="86" text-anchor="middle" class="s">Confident / Active 선별</text>
+  <line x1="368" y1="70" x2="389" y2="70" class="conn" marker-end="url(#af)" />
+
+  <rect x="392" y="34" width="162" height="72" rx="3" class="box-g" />
+  <text x="473" y="65" text-anchor="middle" class="hg">전문가 HITL 검수</text>
+  <text x="473" y="86" text-anchor="middle" class="s">표준 태그 · 다각도 합의</text>
+  <line x1="554" y1="70" x2="575" y2="70" class="conn" marker-end="url(#af)" />
+
+  <rect x="578" y="34" width="162" height="72" rx="3" class="box-d" />
+  <text x="659" y="65" text-anchor="middle" class="h">신뢰 Clean Set 축적</text>
+  <text x="659" y="86" text-anchor="middle" class="s">노이즈 보정 · 지도 전환</text>
+
+  <path d="M 659 106 L 659 178 L 101 178 L 101 112" class="conn-g" marker-end="url(#af-g)" />
+  <rect x="218" y="156" width="324" height="44" rx="3" class="box-g" />
+  <text x="380" y="183" text-anchor="middle" class="hg">비지도 운영 유지 + 지도 파이프라인 분리 승격</text>
+</svg>

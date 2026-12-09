@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 275" width="100%">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; }
+      .div { stroke: #e5e7eb; stroke-width: 1.2; stroke-dasharray: 4 4; }
+      .box { fill: #f3f4f6; stroke: #4b5563; stroke-width: 1.4; }
+      .box-ok { fill: #ecfdf5; stroke: #059669; stroke-width: 1.4; }
+      .box-mid { fill: #fffbeb; stroke: #d97706; stroke-width: 1.4; }
+      .box-bad { fill: #fef2f2; stroke: #dc2626; stroke-width: 1.6; }
+      .conn { stroke: #374151; stroke-width: 1.5; fill: none; }
+      .conn-r { stroke: #dc2626; stroke-width: 1.5; stroke-dasharray: 5 3; fill: none; }
+      .hdr { font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif; font-size: 14px; font-weight: 700; fill: #111827; }
+      .h { font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif; font-size: 13px; font-weight: 700; fill: #111827; }
+      .hg { font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif; font-size: 12.5px; font-weight: 700; fill: #047857; }
+      .hm { font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif; font-size: 12.5px; font-weight: 700; fill: #b45309; }
+      .hr { font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif; font-size: 12.5px; font-weight: 700; fill: #b91c1c; }
+      .s { font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif; font-size: 12px; font-weight: 500; fill: #4b5563; }
+    </style>
+    <marker id="ac-e" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#374151" />
+    </marker>
+    <marker id="ac-re" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#dc2626" />
+    </marker>
+  </defs>
+
+  <rect width="760" height="275" class="bg" />
+
+  <text x="184" y="34" text-anchor="middle" class="hdr">Silent Entity-Linkage Corruption</text>
+
+  <rect x="26" y="60" width="142" height="56" rx="3" class="box" />
+  <text x="97" y="84" text-anchor="middle" class="h">Photo (Spot A)</text>
+  <text x="97" y="103" text-anchor="middle" class="s">Register ID: #1042</text>
+
+  <rect x="200" y="60" width="142" height="56" rx="3" class="box" />
+  <text x="271" y="84" text-anchor="middle" class="h">Grade Table (Spot B)</text>
+  <text x="271" y="103" text-anchor="middle" class="s">Register ID: #1042</text>
+
+  <line x1="97" y1="116" x2="160" y2="152" class="conn" marker-end="url(#ac-e)" />
+  <line x1="271" y1="116" x2="208" y2="152" class="conn-r" marker-end="url(#ac-re)" />
+
+  <rect x="44" y="156" width="280" height="72" rx="3" class="box-bad" />
+  <text x="184" y="185" text-anchor="middle" class="hr">Duplicate Key Join → Wrong Grade Attached</text>
+  <text x="184" y="207" text-anchor="middle" class="s">Model trains cleanly on corrupted ground truth</text>
+
+  <line x1="376" y1="24" x2="376" y2="252" class="div" />
+
+  <text x="568" y="34" text-anchor="middle" class="hdr">Asymmetric Error Cost Matrix</text>
+
+  <text x="524" y="64" text-anchor="middle" class="s">Pred: Grade 3</text>
+  <text x="660" y="64" text-anchor="middle" class="s">Pred: Grade 4</text>
+
+  <text x="418" y="114" text-anchor="middle" class="s">True 3</text>
+  <text x="418" y="192" text-anchor="middle" class="s">True 4</text>
+
+  <rect x="458" y="76" width="130" height="68" rx="3" class="box-ok" />
+  <text x="523" y="106" text-anchor="middle" class="hg">Correct</text>
+  <text x="523" y="126" text-anchor="middle" class="s">Cost 0</text>
+
+  <rect x="596" y="76" width="130" height="68" rx="3" class="box-mid" />
+  <text x="661" y="106" text-anchor="middle" class="hm">3 → 4 False Alarm</text>
+  <text x="661" y="126" text-anchor="middle" class="s">Review cost (Low)</text>
+
+  <rect x="458" y="154" width="130" height="68" rx="3" class="box-bad" />
+  <text x="523" y="184" text-anchor="middle" class="hr">4 → 3 Silent Miss</text>
+  <text x="523" y="204" text-anchor="middle" class="s">Critical risk (High)</text>
+
+  <rect x="596" y="154" width="130" height="68" rx="3" class="box-ok" />
+  <text x="661" y="184" text-anchor="middle" class="hg">Critical Caught</text>
+  <text x="661" y="204" text-anchor="middle" class="s">Cost 0</text>
+
+  <text x="568" y="248" text-anchor="middle" class="s">Track directional costs instead of symmetric accuracy</text>
+</svg>
