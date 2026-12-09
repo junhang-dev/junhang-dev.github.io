@@ -41,6 +41,6 @@
   <text x="659" y="86" text-anchor="middle" class="s">Noise-robust retrain</text>
 
   <path d="M 659 106 L 659 178 L 101 178 L 101 112" class="conn-g" marker-end="url(#af-ge)" />
-  <rect x="196" y="156" width="368" height="44" rx="3" class="box-g" />
+  <rect x="166" y="156" width="428" height="44" rx="3" class="box-g" />
   <text x="380" y="183" text-anchor="middle" class="hg">Keep Unsupervised Live + Promote Separate Supervised Pipe</text>
 </svg>

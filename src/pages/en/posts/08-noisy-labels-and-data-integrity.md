@@ -9,7 +9,7 @@ subtitle: "Noise Transition Matrices, Entity-Linkage Bugs, and Human-in-the-Loop
 date: "2026.12.09"
 ---
 
-## Introduction: Textbook $y$ Is Clean; Production $y$ Is Almost Always Noisy
+## Introduction: Textbook Ground Truth Is Clean; Production Labels Rarely Are
 
 In textbook machine learning, labels are treated as ground truth. You assume every positive example is genuinely positive, optimize cross-entropy, and trust the validation curve. In production, however, training labels are almost always **imperfect operational byproducts**.
 

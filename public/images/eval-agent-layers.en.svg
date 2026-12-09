@@ -19,7 +19,7 @@
 
   <rect x="20" y="96" width="144" height="86" rx="3" class="box" />
   <text x="92" y="133" text-anchor="middle" class="h">Golden Query Set</text>
-  <text x="92" y="155" text-anchor="middle" class="s">Edge &amp; ambiguous cases</text>
+  <text x="92" y="155" text-anchor="middle" class="s">Edge &amp; vague cases</text>
 
   <line x1="164" y1="139" x2="210" y2="62" class="conn" marker-end="url(#al-e)" />
   <line x1="164" y1="139" x2="210" y2="139" class="conn" marker-end="url(#al-e)" />

@@ -39,8 +39,8 @@
   <line x1="97" y1="116" x2="160" y2="152" class="conn" marker-end="url(#ac-e)" />
   <line x1="271" y1="116" x2="208" y2="152" class="conn-r" marker-end="url(#ac-re)" />
 
-  <rect x="44" y="156" width="280" height="72" rx="3" class="box-bad" />
-  <text x="184" y="185" text-anchor="middle" class="hr">Duplicate Key Join → Wrong Grade Attached</text>
+  <rect x="30" y="156" width="308" height="72" rx="3" class="box-bad" />
+  <text x="184" y="185" text-anchor="middle" class="hr">Duplicate Key Join → Wrong Grade</text>
   <text x="184" y="207" text-anchor="middle" class="s">Model trains cleanly on corrupted ground truth</text>
 
   <line x1="376" y1="24" x2="376" y2="252" class="div" />
