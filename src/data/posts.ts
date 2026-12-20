@@ -2,6 +2,21 @@
 // src/pages/posts/<slug>.md (한국어)와 src/pages/en/posts/<slug>.md (영어)를 만듭니다.
 export const posts = [
   {
+    slug: '10-game-ai-to-inspection-triage',
+    category: 'Architecture',
+    date: '2026.12.20',
+    ko: {
+      title: "AI는 왜 기본 '방어' 카드를 강화했을까?",
+      summary:
+        '슬레이 더 스파이어 AI의 승리 조건 설계부터, 드론 설비 판독의 3구간 트리아지 정책(Learning to Defer · Conformal Risk Control)까지',
+    },
+    en: {
+      title: "Why Did the AI Upgrade Basic 'Defend'?",
+      summary:
+        'From win-condition design in Slay the Spire AI to 3-zone triage policies (Learning to Defer & Conformal Risk Control) for drone inspection',
+    },
+  },
+  {
     slug: '09-llm-eval-without-ground-truth',
     category: 'Architecture',
     date: '2026.12.09',

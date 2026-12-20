@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" width="100%">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; }
+      .div { stroke: #e5e7eb; stroke-width: 1.2; stroke-dasharray: 4 4; }
+      .hdr { font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif; font-size: 13.5px; font-weight: 700; fill: #111827; }
+      .h-num { font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif; font-size: 14px; font-weight: 800; fill: #1f2937; }
+      .sub { font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif; font-size: 11px; font-weight: 500; fill: #6b7280; }
+      .z-g { font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif; font-size: 12px; font-weight: 700; fill: #047857; }
+      .z-a { font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif; font-size: 12px; font-weight: 700; fill: #b45309; }
+      .z-r { font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif; font-size: 12px; font-weight: 700; fill: #b91c1c; }
+      .b-title { font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif; font-size: 12px; font-weight: 700; fill: #111827; }
+      .b-sub { font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif; font-size: 10.5px; font-weight: 500; fill: #4b5563; }
+      .drop-g { stroke: #059669; stroke-width: 1.5; fill: none; }
+      .drop-a { stroke: #d97706; stroke-width: 1.5; fill: none; }
+      .drop-r { stroke: #dc2626; stroke-width: 1.5; fill: none; }
+    </style>
+    <marker id="dg" markerWidth="7" markerHeight="6" refX="6" refY="3" orient="auto">
+      <polygon points="0 0, 7 3, 0 6" fill="#059669" />
+    </marker>
+    <marker id="da" markerWidth="7" markerHeight="6" refX="6" refY="3" orient="auto">
+      <polygon points="0 0, 7 3, 0 6" fill="#d97706" />
+    </marker>
+    <marker id="dr" markerWidth="7" markerHeight="6" refX="6" refY="3" orient="auto">
+      <polygon points="0 0, 7 3, 0 6" fill="#dc2626" />
+    </marker>
+  </defs>
+
+  <rect width="760" height="340" class="bg" />
+
+  <!-- Top Track: Uniform 5-Class Exact Match -->
+  <text x="36" y="34" class="hdr">Traditional: Uniform 5-Class Exact Match</text>
+  <text x="724" y="34" text-anchor="end" class="sub">Every misclassification carries equal penalty</text>
+
+  <g transform="translate(36, 48)">
+    <rect x="0" y="0" width="132" height="44" rx="6" fill="#f3f4f6" stroke="#9ca3af" stroke-width="1.2" />
+    <text x="66" y="27" text-anchor="middle" class="h-num">Grade 1</text>
+
+    <rect x="139" y="0" width="132" height="44" rx="6" fill="#f3f4f6" stroke="#9ca3af" stroke-width="1.2" />
+    <text x="205" y="27" text-anchor="middle" class="h-num">Grade 2</text>
+
+    <rect x="278" y="0" width="132" height="44" rx="6" fill="#f3f4f6" stroke="#9ca3af" stroke-width="1.2" />
+    <text x="344" y="27" text-anchor="middle" class="h-num">Grade 3</text>
+
+    <rect x="417" y="0" width="132" height="44" rx="6" fill="#f3f4f6" stroke="#9ca3af" stroke-width="1.2" />
+    <text x="483" y="27" text-anchor="middle" class="h-num">Grade 4</text>
+
+    <rect x="556" y="0" width="132" height="44" rx="6" fill="#f3f4f6" stroke="#9ca3af" stroke-width="1.2" />
+    <text x="622" y="27" text-anchor="middle" class="h-num">Grade 5</text>
+  </g>
+  <text x="380" y="114" text-anchor="middle" class="sub">Confusing 1↔2 is harmless in operations; missing 4→2 is costly</text>
+
+  <line x1="36" y1="134" x2="724" y2="134" class="div" />
+
+  <!-- Bottom Track: 3-Zone Triage Spectrum Gate -->
+  <text x="36" y="164" class="hdr">Reframed: 3-Zone Triage Policy (Defer + Risk Control)</text>
+  <text x="724" y="164" text-anchor="end" class="sub">Routing by confidence and operational risk boundary</text>
+
+  <rect x="36" y="182" width="212" height="36" rx="8" fill="#d1fae5" stroke="#059669" stroke-width="1.6" />
+  <rect x="252" y="182" width="256" height="36" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.6" />
+  <rect x="512" y="182" width="212" height="36" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6" />
+
+  <text x="142" y="205" text-anchor="middle" class="z-g">High-Confidence Grades 1–2</text>
+  <text x="380" y="205" text-anchor="middle" class="z-a">Borderline (2↔3, Ambiguous 4)</text>
+  <text x="618" y="205" text-anchor="middle" class="z-r">High-Risk Grades 4–5</text>
+
+  <line x1="142" y1="218" x2="142" y2="246" class="drop-g" marker-end="url(#dg)" />
+  <line x1="380" y1="218" x2="380" y2="246" class="drop-a" marker-end="url(#da)" />
+  <line x1="618" y1="218" x2="618" y2="246" class="drop-r" marker-end="url(#dr)" />
+
+  <rect x="36" y="252" width="212" height="66" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2" />
+  <text x="142" y="278" text-anchor="middle" class="b-title">Auto-Pass</text>
+  <text x="142" y="299" text-anchor="middle" class="b-sub">Reduces routine review load</text>
+
+  <rect x="252" y="252" width="256" height="66" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.2" />
+  <text x="380" y="278" text-anchor="middle" class="b-title">Engineer Review (Learning to Defer)</text>
+  <text x="380" y="299" text-anchor="middle" class="b-sub">Keep raw vs. edited logs for clean data</text>
+
+  <rect x="512" y="252" width="212" height="66" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2" />
+  <text x="618" y="278" text-anchor="middle" class="b-title">Priority Alert (Risk Bound)</text>
+  <text x="618" y="299" text-anchor="middle" class="b-sub">Conformal Risk caps miss rate</text>
+</svg>
