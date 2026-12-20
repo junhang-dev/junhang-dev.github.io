@@ -113,7 +113,7 @@ date: "2026.12.20"
 머신러닝 연구에서도 이 문제는 꽤 오래전부터 다뤄져 왔습니다. 논문 이름부터 보면 괜히 무거워 보이지만, 현장에서 푸는 질문으로 바꿔 보면 생각보다 단순합니다.
 
 ### ① 모르겠으면 찍지 말고 사람에게 넘기기 (Learning to Defer)
-객관식 시험은 모르는 문제도 찍어야 하지만, 현장 검사는 굳이 모델 혼자 끝까지 결정할 필요가 없습니다. C. K. Chow(1970)는 애초에 모델에게 **기권할 권리(Reject Option)**를 주자는 고전적 틀을 제안했습니다([*On Optimum Recognition Error and Reject Tradeoff*](https://doi.org/10.1109/TIT.1970.1054406)).
+객관식 시험은 모르는 문제도 찍어야 하지만, 현장 검사는 굳이 모델 혼자 끝까지 결정할 필요가 없습니다. C. K. Chow(1970)는 애초에 모델에게 <strong>기권할 권리(Reject Option)</strong>를 주자는 고전적 틀을 제안했습니다([*On Optimum Recognition Error and Reject Tradeoff*](https://doi.org/10.1109/TIT.1970.1054406)).
 
 이후 Madras, Pitassi, Zemel(2018, [*Predict Responsibly*](https://arxiv.org/abs/1711.06664))과 Mozannar & Sontag(2020, [*Consistent Estimators for Learning to Defer to an Expert*](https://arxiv.org/abs/2006.01862))는 이 생각을 한 걸음 더 밀어붙였습니다. 단순히 "모델이 헷갈릴 때"가 아니라, **"이 사진은 사람 전문가가 볼 때 더 잘 맞힐 것 같을 때"** 사람에게 넘기도록 시스템을 함께 학습하자는 아이디어입니다. 드론 검사라면 확신도 높은 1–2등급만 가볍게 통과시키고, 2–3등급 경계나 애매한 사진은 곧장 엔지니어 검토 큐로 올리는 3구간 구조가 됩니다.
 
