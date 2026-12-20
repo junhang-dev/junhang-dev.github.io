@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" width="100%">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; }
+      .hdr { font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", sans-serif; font-size: 13.5px; font-weight: 700; fill: #111827; }
+      .sub { font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", sans-serif; font-size: 10.5px; font-weight: 500; fill: #6b7280; }
+      .pill { font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", sans-serif; font-size: 12px; font-weight: 700; fill: #1f2937; }
+      .l-tag { font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", sans-serif; font-size: 10.5px; font-weight: 700; fill: #ffffff; }
+      .c-t { font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", sans-serif; font-size: 12.5px; font-weight: 700; fill: #111827; }
+      .c-s { font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", sans-serif; font-size: 11px; font-weight: 500; fill: #4b5563; }
+      .side-t { font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", sans-serif; font-size: 11.5px; font-weight: 700; fill: #b91c1c; }
+      .side-a { font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", sans-serif; font-size: 11.5px; font-weight: 700; fill: #b45309; }
+      .conn { stroke: #4b5563; stroke-width: 1.6; fill: none; }
+      .conn-r { stroke: #dc2626; stroke-width: 1.5; stroke-dasharray: 4 3; fill: none; }
+      .conn-a { stroke: #d97706; stroke-width: 1.5; stroke-dasharray: 4 3; fill: none; }
+    </style>
+    <marker id="cd" markerWidth="7" markerHeight="6" refX="6" refY="3" orient="auto">
+      <polygon points="0 0, 7 3, 0 6" fill="#4b5563" />
+    </marker>
+    <marker id="cr" markerWidth="7" markerHeight="6" refX="6" refY="3" orient="auto">
+      <polygon points="0 0, 7 3, 0 6" fill="#dc2626" />
+    </marker>
+    <marker id="ca" markerWidth="7" markerHeight="6" refX="6" refY="3" orient="auto">
+      <polygon points="0 0, 7 3, 0 6" fill="#d97706" />
+    </marker>
+  </defs>
+
+  <rect width="760" height="330" class="bg" />
+
+  <text x="380" y="30" text-anchor="middle" class="hdr">2중 통제 사슬(Control Chain)과 역설의 구조</text>
+  <text x="380" y="48" text-anchor="middle" class="sub">보이지 않는 소프트웨어를 막으려다 물리 인프라와 시장 역풍에 부딪히는 과정</text>
+
+  <!-- Source Node -->
+  <rect x="64" y="66" width="336" height="40" rx="20" fill="#f3f4f6" stroke="#374151" stroke-width="1.4" />
+  <text x="232" y="90" text-anchor="middle" class="pill">무한 복제 가능한 소프트웨어 (알고리즘 · 가중치)</text>
+
+  <line x1="232" y1="106" x2="232" y2="128" class="conn" marker-end="url(#cd)" />
+
+  <!-- Layer 1: Compute Governance -->
+  <rect x="34" y="132" width="396" height="74" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5" />
+  <rect x="50" y="144" width="84" height="20" rx="4" fill="#2563eb" />
+  <text x="92" y="158" text-anchor="middle" class="l-tag">1차 방어선</text>
+  <text x="146" y="159" class="c-t">물리적 칩 · 전력 통제 (Compute Governance)</text>
+  <text x="50" y="182" class="c-s">최첨단 반도체 수출 통제 · GW급 데이터센터 추적</text>
+  <text x="50" y="197" class="c-s">(Colossus 2: 1,246 MW · New Carlisle: 1,037 MW)</text>
+
+  <!-- Bypass Callout 1 -->
+  <line x1="430" y1="169" x2="466" y2="169" class="conn-a" marker-end="url(#ca)" />
+  <rect x="472" y="138" width="254" height="62" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.3" />
+  <text x="488" y="160" class="side-a">우회 압력 &amp; 물리적 마찰</text>
+  <text x="488" y="178" class="c-s">· 알고리즘 효율화로 시간만 벌 수 있음</text>
+  <text x="488" y="193" class="c-s">· 유럽·미국 전력망 포화 및 지역 반대</text>
+
+  <line x1="232" y1="206" x2="232" y2="228" class="conn" marker-end="url(#cd)" />
+
+  <!-- Layer 2: R&D Restriction -->
+  <rect x="34" y="232" width="396" height="74" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5" />
+  <rect x="50" y="244" width="84" height="20" rx="4" fill="#7c3aed" />
+  <text x="92" y="258" text-anchor="middle" class="l-tag">2차 방어선</text>
+  <text x="146" y="259" class="c-t">AI의 AI R&amp;D 능력 제한 (공개 모델 차단)</text>
+  <text x="50" y="282" class="c-s">Anthropic 2026.12.18: LLM 사전학습 연구 차단</text>
+  <text x="50" y="297" class="c-s">(단, 내부 연구용 모델에는 제한 미적용)</text>
+
+  <!-- Backlash Callout 2 -->
+  <line x1="430" y1="269" x2="466" y2="269" class="conn-r" marker-end="url(#cr)" />
+  <rect x="472" y="238" width="254" height="62" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.3" />
+  <text x="488" y="260" class="side-t">역풍: #DeClaude · 투명성의 역설</text>
+  <text x="488" y="278" class="c-s">· 공개적으로 밝힌 곳만 집중 역풍</text>
+  <text x="488" y="293" class="c-s">· 경쟁사·오픈소스와의 죄수의 딜레마</text>
+</svg>

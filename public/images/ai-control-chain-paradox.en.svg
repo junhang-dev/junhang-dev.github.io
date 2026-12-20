@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" width="100%">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; }
+      .hdr { font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif; font-size: 13.5px; font-weight: 700; fill: #111827; }
+      .sub { font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif; font-size: 10.5px; font-weight: 500; fill: #6b7280; }
+      .pill { font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif; font-size: 11.5px; font-weight: 700; fill: #1f2937; }
+      .l-tag { font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif; font-size: 10px; font-weight: 700; fill: #ffffff; }
+      .c-t { font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif; font-size: 12px; font-weight: 700; fill: #111827; }
+      .c-s { font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif; font-size: 10.5px; font-weight: 500; fill: #4b5563; }
+      .side-t { font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif; font-size: 11px; font-weight: 700; fill: #b91c1c; }
+      .side-a { font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif; font-size: 11px; font-weight: 700; fill: #b45309; }
+      .conn { stroke: #4b5563; stroke-width: 1.6; fill: none; }
+      .conn-r { stroke: #dc2626; stroke-width: 1.5; stroke-dasharray: 4 3; fill: none; }
+      .conn-a { stroke: #d97706; stroke-width: 1.5; stroke-dasharray: 4 3; fill: none; }
+    </style>
+    <marker id="cd" markerWidth="7" markerHeight="6" refX="6" refY="3" orient="auto">
+      <polygon points="0 0, 7 3, 0 6" fill="#4b5563" />
+    </marker>
+    <marker id="cr" markerWidth="7" markerHeight="6" refX="6" refY="3" orient="auto">
+      <polygon points="0 0, 7 3, 0 6" fill="#dc2626" />
+    </marker>
+    <marker id="ca" markerWidth="7" markerHeight="6" refX="6" refY="3" orient="auto">
+      <polygon points="0 0, 7 3, 0 6" fill="#d97706" />
+    </marker>
+  </defs>
+
+  <rect width="760" height="330" class="bg" />
+
+  <text x="380" y="30" text-anchor="middle" class="hdr">The Two-Layer Control Chain and Its Paradoxes</text>
+  <text x="380" y="48" text-anchor="middle" class="sub">Trying to govern copyable software pushes control down to silicon, grids, and research limits</text>
+
+  <rect x="64" y="66" width="336" height="40" rx="20" fill="#f3f4f6" stroke="#374151" stroke-width="1.4" />
+  <text x="232" y="90" text-anchor="middle" class="pill">Infinitely Copyable Software (Weights &amp; Code)</text>
+
+  <line x1="232" y1="106" x2="232" y2="128" class="conn" marker-end="url(#cd)" />
+
+  <rect x="34" y="132" width="396" height="74" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5" />
+  <rect x="50" y="144" width="68" height="20" rx="4" fill="#2563eb" />
+  <text x="84" y="158" text-anchor="middle" class="l-tag">Layer 1</text>
+  <text x="130" y="159" class="c-t">Physical Chips &amp; Power (Compute Governance)</text>
+  <text x="50" y="182" class="c-s">Export controls · Tracking GW-scale campuses</text>
+  <text x="50" y="197" class="c-s">(Colossus 2: 1,246 MW · New Carlisle: 1,037 MW)</text>
+
+  <line x1="430" y1="169" x2="466" y2="169" class="conn-a" marker-end="url(#ca)" />
+  <rect x="472" y="138" width="254" height="62" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.3" />
+  <text x="488" y="160" class="side-a">Bypass &amp; Local Friction</text>
+  <text x="488" y="178" class="c-s">· Algorithmic gains erode chip leads</text>
+  <text x="488" y="193" class="c-s">· Grid strain &amp; community protests</text>
+
+  <line x1="232" y1="206" x2="232" y2="228" class="conn" marker-end="url(#cd)" />
+
+  <rect x="34" y="232" width="396" height="74" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5" />
+  <rect x="50" y="244" width="68" height="20" rx="4" fill="#7c3aed" />
+  <text x="84" y="258" text-anchor="middle" class="l-tag">Layer 2</text>
+  <text x="130" y="259" class="c-t">Restricting AI R&amp;D Capabilities</text>
+  <text x="50" y="282" class="c-s">Anthropic (Dec 18, 2026): pretraining block</text>
+  <text x="50" y="297" class="c-s">(Internal research models remain exempt)</text>
+
+  <line x1="430" y1="269" x2="466" y2="269" class="conn-r" marker-end="url(#cr)" />
+  <rect x="472" y="238" width="254" height="62" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.3" />
+  <text x="488" y="260" class="side-t">Backlash: #DeClaude Paradox</text>
+  <text x="488" y="278" class="c-s">· Transparency draws concentrated fire</text>
+  <text x="488" y="293" class="c-s">· Prisoner's dilemma vs. rivals</text>
+</svg>

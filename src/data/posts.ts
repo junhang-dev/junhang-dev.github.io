@@ -2,6 +2,21 @@
 // src/pages/posts/<slug>.md (한국어)와 src/pages/en/posts/<slug>.md (영어)를 만듭니다.
 export const posts = [
   {
+    slug: '12-scaling-era-control-chain-and-declaude',
+    category: 'Essay',
+    date: '2026.12.21',
+    ko: {
+      title: '보이지 않는 AI를 막으려다 칩과 #DeClaude에 부딪힌 이유',
+      summary:
+        '『스케일링 시대』 2부: 물리적 통제 사슬(칩·전력·데이터센터 저항), Epoch AI Scaling for Performance, 그리고 Anthropic 12/18 제한과 투명성의 역설',
+    },
+    en: {
+      title: 'Why Controlling Invisible AI Ran Into Chips and #DeClaude',
+      summary:
+        "'The Scaling Era' Part 2: Compute governance, Epoch AI's Scaling for Performance, and the transparency paradox behind #DeClaude",
+    },
+  },
+  {
     slug: '11-scaling-era-compute-and-paradox',
     category: 'Essay',
     date: '2026.12.21',
