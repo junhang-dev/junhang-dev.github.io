@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" width="100%">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; }
+      .div { stroke: #e5e7eb; stroke-width: 1.2; stroke-dasharray: 4 4; }
+      .hdr { font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif; font-size: 13.5px; font-weight: 700; fill: #111827; }
+      .sub { font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif; font-size: 10.5px; font-weight: 500; fill: #6b7280; }
+      .lbl { font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif; font-size: 10px; font-weight: 600; fill: #374151; }
+      .lbl-r { font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif; font-size: 10px; font-weight: 600; fill: #b91c1c; }
+      .lbl-g { font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif; font-size: 10.5px; font-weight: 700; fill: #047857; }
+      .lbl-b { font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif; font-size: 10.5px; font-weight: 700; fill: #1d4ed8; }
+      .edge-main { stroke: #2563eb; stroke-width: 2.2; fill: none; }
+      .edge-pruned { stroke: #d1d5db; stroke-width: 1.4; stroke-dasharray: 4 3; fill: none; }
+      .edge-step { stroke: #059669; stroke-width: 2; fill: none; }
+      .edge-alt { stroke: #a7f3d0; stroke-width: 1.6; fill: none; }
+    </style>
+    <marker id="ab" markerWidth="7" markerHeight="6" refX="6" refY="3" orient="auto">
+      <polygon points="0 0, 7 3, 0 6" fill="#2563eb" />
+    </marker>
+    <marker id="ag" markerWidth="7" markerHeight="6" refX="6" refY="3" orient="auto">
+      <polygon points="0 0, 7 3, 0 6" fill="#059669" />
+    </marker>
+  </defs>
+
+  <rect width="760" height="300" class="bg" />
+
+  <text x="190" y="32" text-anchor="middle" class="hdr">Efficiency (Single Objective)</text>
+  <text x="190" y="50" text-anchor="middle" class="sub">Prunes every branch that doesn't raise the score now</text>
+
+  <polygon points="62,138 308,118 308,194 62,174" fill="#eff6ff" opacity="0.55" />
+
+  <path d="M 110,156 Q 130,104 166,92" class="edge-pruned" />
+  <circle cx="166" cy="92" r="5" fill="#f3f4f6" stroke="#9ca3af" />
+  <text x="166" y="79" text-anchor="middle" class="lbl-r">✕ Low immediate gain</text>
+
+  <path d="M 155,156 Q 190,214 232,218" class="edge-pruned" />
+  <circle cx="232" cy="218" r="5" fill="#f3f4f6" stroke="#9ca3af" />
+  <text x="232" y="236" text-anchor="middle" class="lbl-r">✕ Inefficient detour</text>
+
+  <path d="M 218,156 Q 248,108 282,98" class="edge-pruned" />
+  <circle cx="282" cy="98" r="5" fill="#f3f4f6" stroke="#9ca3af" />
+  <text x="282" y="86" text-anchor="middle" class="lbl-r">✕ Pruned</text>
+
+  <line x1="68" y1="156" x2="110" y2="156" class="edge-main" />
+  <line x1="110" y1="156" x2="155" y2="156" class="edge-main" />
+  <line x1="155" y1="156" x2="218" y2="156" class="edge-main" />
+  <line x1="218" y1="156" x2="294" y2="156" class="edge-main" marker-end="url(#ab)" />
+
+  <circle cx="62" cy="156" r="7" fill="#2563eb" />
+  <circle cx="110" cy="156" r="5" fill="#ffffff" stroke="#2563eb" stroke-width="2" />
+  <circle cx="155" cy="156" r="5" fill="#ffffff" stroke="#2563eb" stroke-width="2" />
+  <circle cx="218" cy="156" r="5" fill="#ffffff" stroke="#2563eb" stroke-width="2" />
+  <circle cx="304" cy="156" r="10" fill="#1d4ed8" />
+
+  <text x="62" y="182" text-anchor="middle" class="lbl">Start</text>
+  <text x="304" y="183" text-anchor="middle" class="lbl-b">Fixed Goal</text>
+  <text x="304" y="196" text-anchor="middle" class="sub">(Local peak)</text>
+
+  <rect x="44" y="256" width="292" height="26" rx="13" fill="#f9fafb" stroke="#e5e7eb" />
+  <text x="190" y="273" text-anchor="middle" class="sub">Fast inside a fixed game, blind outside it</text>
+
+  <line x1="380" y1="24" x2="380" y2="282" class="div" />
+
+  <text x="570" y="32" text-anchor="middle" class="hdr">Open-Ended Stepping Stones</text>
+  <text x="570" y="50" text-anchor="middle" class="sub">Stanley &amp; Lehman (2015), Why Greatness Cannot Be Planned</text>
+
+  <path d="M 480,170 Q 505,222 548,226" class="edge-alt" />
+  <circle cx="548" cy="226" r="5" fill="#ecfdf5" stroke="#6ee7b7" />
+  <path d="M 545,118 Q 580,82 618,88" class="edge-alt" />
+  <circle cx="618" cy="88" r="5" fill="#ecfdf5" stroke="#6ee7b7" />
+  <path d="M 598,172 Q 628,214 664,208" class="edge-alt" />
+  <circle cx="664" cy="208" r="5" fill="#ecfdf5" stroke="#6ee7b7" />
+
+  <path d="M 432,188 C 452,166 466,166 480,170 C 504,176 518,122 545,118 C 566,115 578,164 598,172 C 626,182 646,136 668,107" class="edge-step" marker-end="url(#ag)" />
+
+  <circle cx="432" cy="188" r="7" fill="#059669" />
+  <circle cx="480" cy="170" r="6" fill="#ffffff" stroke="#059669" stroke-width="2" />
+  <circle cx="545" cy="118" r="6" fill="#ffffff" stroke="#059669" stroke-width="2" />
+  <circle cx="598" cy="172" r="6" fill="#ffffff" stroke="#059669" stroke-width="2" />
+  <circle cx="684" cy="102" r="11" fill="#047857" />
+
+  <text x="432" y="212" text-anchor="middle" class="lbl">Curiosity</text>
+  <text x="480" y="196" text-anchor="middle" class="lbl">Vacuum tubes</text>
+  <text x="536" y="100" text-anchor="middle" class="lbl">Math puzzles</text>
+  <text x="602" y="198" text-anchor="middle" class="lbl">Odd connections</text>
+  <text x="684" y="82" text-anchor="middle" class="lbl-g">Computing</text>
+  <text x="692" y="138" text-anchor="middle" class="sub">(New paradigm)</text>
+
+  <rect x="424" y="256" width="292" height="26" rx="13" fill="#f9fafb" stroke="#e5e7eb" />
+  <text x="570" y="273" text-anchor="middle" class="sub">Unplanned detours unlock higher breakthroughs</text>
+</svg>

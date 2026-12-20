@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 285" width="100%">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; }
+      .hdr { font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif; font-size: 13.5px; font-weight: 700; fill: #111827; }
+      .sub { font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif; font-size: 11px; font-weight: 500; fill: #6b7280; }
+      .era { font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif; font-size: 12px; font-weight: 800; fill: #ffffff; }
+      .badge-b { font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif; font-size: 11px; font-weight: 700; fill: #1d4ed8; }
+      .badge-g { font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif; font-size: 11px; font-weight: 700; fill: #047857; }
+      .badge-a { font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif; font-size: 11px; font-weight: 700; fill: #b45309; }
+      .tick-t { font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif; font-size: 10.5px; font-weight: 700; fill: #1f2937; }
+      .tick-s { font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif; font-size: 10px; font-weight: 500; fill: #4b5563; }
+    </style>
+  </defs>
+
+  <rect width="760" height="285" class="bg" />
+
+  <text x="380" y="32" text-anchor="middle" class="hdr">How AI's Binding Constraint Shifts Over Time</text>
+  <text x="380" y="50" text-anchor="middle" class="sub">Not compute vs. algorithms forever, but a seesaw between bottlenecks</text>
+
+  <rect x="34" y="68" width="218" height="32" rx="16" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.2" />
+  <text x="143" y="88" text-anchor="middle" class="badge-b">Bottleneck: Compute &amp; Data</text>
+
+  <rect x="266" y="68" width="228" height="32" rx="16" fill="#ecfdf5" stroke="#059669" stroke-width="1.2" />
+  <text x="380" y="88" text-anchor="middle" class="badge-g">Driver: GPUs &amp; Scaling Laws</text>
+
+  <rect x="508" y="68" width="218" height="32" rx="16" fill="#fffbeb" stroke="#d97706" stroke-width="1.2" />
+  <text x="617" y="88" text-anchor="middle" class="badge-a">Bottleneck: Research &amp; Power</text>
+
+  <polygon points="34,116 248,116 262,136 248,156 34,156" fill="#2563eb" />
+  <text x="141" y="140" text-anchor="middle" class="era">1986 – 2011 · Ideas Ahead</text>
+
+  <polygon points="256,116 496,116 510,136 496,156 256,156 270,136" fill="#059669" />
+  <text x="383" y="140" text-anchor="middle" class="era">2012 – 2025 · The Scaling Era</text>
+
+  <polygon points="504,116 726,116 726,156 504,156 518,136" fill="#d97706" />
+  <text x="620" y="140" text-anchor="middle" class="era">2026+ · Age of Research / RSI</text>
+
+  <line x1="143" y1="156" x2="143" y2="174" stroke="#9ca3af" stroke-width="1.4" />
+  <circle cx="143" cy="176" r="3.5" fill="#2563eb" />
+  <text x="143" y="196" text-anchor="middle" class="tick-t">Backprop (86) · CNN (89) · LSTM (97)</text>
+  <text x="143" y="213" text-anchor="middle" class="tick-s">Core algorithms existed early</text>
+  <text x="143" y="228" text-anchor="middle" class="tick-s">but stalled without compute</text>
+
+  <line x1="380" y1="156" x2="380" y2="174" stroke="#9ca3af" stroke-width="1.4" />
+  <circle cx="380" cy="176" r="3.5" fill="#059669" />
+  <text x="380" y="196" text-anchor="middle" class="tick-t">AlexNet (12) · AlphaGo (16) · Transformer (17)</text>
+  <text x="380" y="213" text-anchor="middle" class="tick-s">GPUs unlocked parallel pretraining</text>
+  <text x="380" y="228" text-anchor="middle" class="tick-s">and predictable scaling returns</text>
+
+  <line x1="617" y1="156" x2="617" y2="174" stroke="#9ca3af" stroke-width="1.4" />
+  <circle cx="617" cy="176" r="3.5" fill="#d97706" />
+  <text x="617" y="196" text-anchor="middle" class="tick-t">SlothAI · SIE vs. Diminishing Returns</text>
+  <text x="617" y="213" text-anchor="middle" class="tick-s">Inference efficiency, experiment design,</text>
+  <text x="617" y="228" text-anchor="middle" class="tick-s">and physical chip/power limits</text>
+
+  <rect x="76" y="246" width="608" height="26" rx="13" fill="#f9fafb" stroke="#e5e7eb" />
+  <text x="380" y="263" text-anchor="middle" class="tick-s">The question shifts from "which matters more" to "which constraint binds next"</text>
+</svg>

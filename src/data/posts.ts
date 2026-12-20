@@ -2,6 +2,21 @@
 // src/pages/posts/<slug>.md (한국어)와 src/pages/en/posts/<slug>.md (영어)를 만듭니다.
 export const posts = [
   {
+    slug: '11-scaling-era-compute-and-paradox',
+    category: 'Essay',
+    date: '2026.12.21',
+    ko: {
+      title: '컴퓨트가 멈춰도 지능은 폭발할까?',
+      summary:
+        '『스케일링 시대』를 2026년 말에 읽으며 마주한 컴퓨트 vs 알고리즘(SIE), 효율의 함정과 비합리성, 능력과 통제의 자가모순 (1부)',
+    },
+    en: {
+      title: 'If Compute Froze Tomorrow, Would Intelligence Still Explode?',
+      summary:
+        "Compute vs. algorithms (SIE), the efficiency trap and human irrationality, and the control paradox from 'The Scaling Era' (Part 1)",
+    },
+  },
+  {
     slug: '10-game-ai-to-inspection-triage',
     category: 'Architecture',
     date: '2026.12.20',
