@@ -64,13 +64,15 @@ AI 안전과 안보 논의가 가장 먼저 부딪히는 물리적 사실은 단
   <figcaption>Figure 3. <em>Scaling for Performance</em>(2026.12)는 학습 손실 효율(<em>A</em><sup>L</sup>)과 추론 성능 효율(<em>A</em><sup>P</sup>)을 분리해, 소프트웨어 지능 폭발의 문턱이 기존 보정보다 약 41% 높다고 추정했습니다.</figcaption>
 </figure>
 
-두 지표를 분리해 스케일링 법칙에 다시 대입해 보니, 소프트웨어만으로 지능 폭발이 터지려면 기존 모델들이 상정했던 것보다 **문턱이 약 41% 더 높다**는 결과가 나왔습니다. 물론 이 숫자가 "AI R&D 가속은 불가능하다"는 뜻은 아닙니다. 하지만 막연한 특이점 공포와 달리, 추론 비용과 물리적 연산량의 무게는 여전히 만만치 않다는 사실을 차갑게 짚어 준 셈입니다.
+두 지표를 분리해 스케일링 법칙에 다시 대입해 보니, 소프트웨어만으로 지능 폭발이 터지려면 기존 모델들이 상정했던 것보다 **문턱이 약 41% 더 높다**는 결과가 나왔습니다. 두 저자는 그동안의 알고리즘 개선이 주로 적은 데이터로 같은 손실을 맞추는 샘플 효율($A_D$)에 치중됐지, 고정된 추론 연산으로 더 많은 유용한 일을 뽑아내는 파라미터·추론 효율($A_N$, $A^P$)과는 결이 다르다고 짚습니다. 이 숫자가 AI R&D 가속이 불가능하다는 뜻은 아니지만, 학습 손실을 줄이는 일과 추론 비용의 무게를 견디는 일은 별개라는 사실을 차갑게 보여 줍니다.
 
 ---
 
 ## 3. 2차 방어선: AI R&D 능력을 묶자 터진 `#DeClaude`의 역설
 
 칩 통제가 완벽하지 않다면, 연구소 입장에서 꺼낼 수 있는 다음 카드는 무엇일까요? 아예 모델이 **차세대 AI의 연구개발을 돕는 능력** 자체에 브레이크를 거는 것입니다. 2026년 12월 앤스로픽의 연쇄 발표가 정확히 이 2차 방어선을 실행에 옮긴 사례입니다.
+
+그 배경에는 한 달 전 독립 평가기관 METR의 감사 결과도 자리합니다. [2026년 11월 5일 공개된 앤스로픽 독립 평가 보고서](https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment/)에 따르면, 2026년 10월 기준 앤스로픽의 정형 과제 개선 속도는 2024–2025년 대비 <strong>약 2배(불확실성 구간 1.3–3배)</strong>로 빨라졌고 상당 부분이 내부 AI R&D 활용 덕분으로 추정됐습니다. 다만 핵심 근거의 대다수를 앤스로픽이 경쟁사 가속 방지 명목으로 비공개(Redaction) 처리하면서, 대중이 그 근거를 직접 검증하기는 어려워졌습니다. 같은 달 [20일 나온 Q4 역량 보고서](https://metr.org/blog/2026-11-20-q4-2026-capability-update/) 역시 공개 모델이 검증 가능한 최적화 과제에서는 약 3.6개월마다 2배씩 성장하지만, 피드백이 길고 일반화가 필요한 판단에서는 아직 인간 전문가보다 약하다고 진단했습니다.
 
 먼저 12월 10일, 앤스로픽은 [8월 위험 보고서 업데이트](https://www.anthropic.com/news/risk-report-updates)를 내며 자동화된 AI R&D의 위험 등급을 '낮음(low)'에서 '불확실(uncertain)'로 끌어올렸습니다. 이어 12월 18일, 책임 스케일링 담당 공동창업자 샘 맥캔들리시(Sam McCandlish)는 [공식 블로그 글(*Expanding our safeguards on AI research*)](https://www.anthropic.com/news/expanding-safeguards-ai-research)을 통해 차세대 Opus 모델부터 공개 버전에 대한 **LLM 사전학습 연구(데이터, 토크나이저, 아키텍처, 옵티마이저, 스케일링 법칙 등) 지원을 차단**하겠다고 밝혔습니다. 공개 모델이 LLM R&D 영역에서 너무 빨리 좋아지지 않도록 학습 방식까지 조정한다는 설명도 덧붙였습니다. *(비슷한 시기에 암호화 공격과 관련한 [공동 성명](https://www.anthropic.com/news/joint-statement-cryptography)을 내며 수학적 난제 악용에 대한 경계선도 함께 그었습니다.)*
 
@@ -79,6 +81,8 @@ AI 안전과 안보 논의가 가장 먼저 부딪히는 물리적 사실은 단
 1. **사다리 걷어차기 의혹과 소비자의 박탈감:** 공개 모델은 제한하면서 앤스로픽 **자사 내부 연구 모델은 예외**로 뒀다는 점이 결정타였습니다. 정작 SNS에서 `#DeClaude`를 외치는 대다수 유료 구독자는 파운데이션 모델을 직접 학습시키는 연구자가 아닙니다. 그런데도 "내가 돈 내고 쓰는 도구가 내부용보다 뒤처진다"는 박탈감과, 안전을 명분으로 후발 주자를 묶는 규제 포획(Regulatory Capture) 아니냐는 반발이 동시에 터졌습니다.
 2. **투명하게 말한 곳만 두들겨 맞는 역설:** 다른 빅테크들은 겉으로 선언만 안 할 뿐, 뒤에서 안전 필터를 걸거나 최상위 모델을 아예 내부용으로만 비공개 운영할 가능성이 열려 있습니다. 반대로 제한 조치를 공개적으로 명문화한 곳이 오히려 집중 포화를 맞는 구조가 되어 버렸습니다.
 3. **2차 방어선의 죄수의 딜레마:** 안전을 위해 먼저 브레이크를 밟는 쪽과, 그 족쇄 없이 달리는 경쟁사 및 오픈소스 진영 사이의 긴장은 1차 방어선(칩 통제) 때와 똑같이 되풀이됩니다. "우리가 멈추면 상대가 먼저 만든다"는 공포가 작동하는 한, 개별 기업의 자발적 속도 조절에는 구조적 한계가 따릅니다.
+
+파텔은 [2026년 12월 2일 에세이](https://www.dwarkesh.com/p/no-internal-external-gap)에서 이 비대칭을 거버넌스 문제로 끌어올립니다. 공개 모델에 프런티어 ML 연구 제한을 두는 선택 자체는 수긍하면서도, 내부 비밀 모델과 공개 모델의 격차를 방치하는 모순을 강하게 꼬집습니다. 대중에게 풀기엔 너무 위험한 모델을 차세대 AI 개발에 투입하는 건 *"공원에 데려가기엔 너무 사나운 핏불을 아기와 단둘이 집에 남겨두는 꼴"*이라는 비유입니다. 내부 모델이 계속 장막 뒤에 머물면, 정부와 사회가 위험을 실감하고 제도를 만들 시간과 의지마저 놓치게 됩니다.
 
 <figure>
   <img src="/images/ai-control-chain-paradox.svg" alt="물리적 칩과 전력의 1차 방어선, AI R&D 제한의 2차 방어선, 그리고 우회 압력과 #DeClaude 역풍 구조도" loading="lazy" />
@@ -89,7 +93,7 @@ AI 안전과 안보 논의가 가장 먼저 부딪히는 물리적 사실은 단
 
 ## 마치며: 두 부작을 덮으며
 
-1부의 철학적 질문과 2부의 2026년 12월 현실을 나란히 놓고 보면 묘한 균형이 보입니다. 뉴스 헤드라인만 보면 당장 내일 지능 폭발이 터질 것처럼 보이기도 하고, 반대로 *Scaling for Performance*나 유럽 데이터센터 인허가 지연을 보면 현실의 마찰이 여전히 두껍다는 점도 분명합니다.
+1부의 철학적 질문과 2부의 2026년 12월 현실을 나란히 놓고 보면 묘한 균형이 보입니다. 뉴스 헤드라인만 보면 당장 내일 지능 폭발이 터질 것처럼 보이기도 하고, 반대로 *Scaling for Performance*나 유럽 데이터센터 인허가 지연을 보면 현실의 마찰이 여전히 두껍다는 점도 분명합니다. 노동시장에서도 비슷한 시차가 보입니다. [2026년 12월 15일 앤스로픽 경제지수 보고서](https://www.anthropic.com/research/economic-index-december-2026-report)를 보면, 2022년 말 이후 AI 노출 산업의 미국 노동 생산성은 20% 이상 늘어난 반면(미노출 산업 3%), 전체 실업률과 임금 격차에는 아직 뚜렷한 변화가 나타나지 않았습니다. 물론 주니어 채용 둔화나 2024년 이후 미국 4년제 대학 컴퓨팅 전공 등록률의 약 20% 하락처럼 수면 아래 움직임은 이미 시작됐습니다.
 
 『스케일링 시대』 2부작을 정리하며 제게 가장 오래 남은 기준은 단순합니다. **연구실이 말하는 '가능한 미래'와, 전력망·법·시장 심리가 허락하는 '실제 배포 속도'를 늘 분리해서 읽는 것**입니다. 대중에게는 안전과 규제를 외치면서도 뒤에서는 인프라 경쟁이 멈추지 않는 이 이중적인 시대에, 한쪽의 공포나 한쪽의 낙관에 휩쓸리기보다 물리적 병목과 실제 숫자를 따라가며 판단하는 태도가 더 중요해지는 것 같습니다.
 
@@ -100,9 +104,13 @@ AI 안전과 안보 논의가 가장 먼저 부딪히는 물리적 사실은 단
 ### 참고 문헌 및 1차 출처
 * Epoch AI (2026.12), [Data on AI data centers](https://epoch.ai/data/ai-data-centers) (`Colossus 2`, `New Carlisle` 가동 전력용량 추정치)
 * Trammell, P., & Carey, D. (2026.12.17), *Scaling for Performance*, Epoch AI / Stanford Digital Economy Lab
+* METR (2026.11.05), [*Independent Assessment of AI R&D Acceleration at Anthropic in October 2026*](https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment/)
 * Patel, D. (2026.11.13), [*The avalanche that hit math is coming for AI development*](https://www.dwarkesh.com/p/rsi) ([YouTube](https://youtu.be/1NHPDzpfR6Y))
+* METR (2026.11.20), [*AI R&D-relevant model capabilities are improving rapidly and are getting harder to measure*](https://metr.org/blog/2026-11-20-q4-2026-capability-update/)
 * Dwarkesh Podcast (2026.11), [*AI researchers debate what we should do next — Daniel Kokotajlo & Ege Erdil*](https://www.dwarkesh.com/p/daniel-kokotajlo-ege-erdil)
+* Patel, D. (2026.12.02), [*Anthropic & OpenAI should release their secret internal models*](https://www.dwarkesh.com/p/no-internal-external-gap)
 * Anthropic (2026.12.10), [*Updating the alignment and AI R&D risk assessments from our August Risk Report*](https://www.anthropic.com/news/risk-report-updates)
+* Anthropic (2026.12.15), [*Anthropic Economic Index report: Undercurrents*](https://www.anthropic.com/research/economic-index-december-2026-report)
 * Anthropic (2026.12.18), [*Expanding our safeguards on AI research*](https://www.anthropic.com/news/expanding-safeguards-ai-research) (Sam McCandlish)
 * Anthropic (2026.12), [*Joint statement on cryptography*](https://www.anthropic.com/news/joint-statement-cryptography)
 * Wikimedia Commons, [*File:Silicon Wafer 20190210.jpg*](https://commons.wikimedia.org/wiki/File:Silicon_Wafer_20190210.jpg) (CC BY-SA 2.0)

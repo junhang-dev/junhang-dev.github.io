@@ -18,7 +18,7 @@ Opening [*The Scaling Era*](https://stripe.press/book/scaling), edited by Dwarke
   <figcaption>Figure 1. <em>The Scaling Era: An Oral History of AI, 2019–2025</em> (Source: <a href="https://stripe.press/book/scaling" target="_blank" rel="noopener">Stripe Press</a>)</figcaption>
 </figure>
 
-Yet while turning the pages, the authors and interviewees moved well ahead of the book itself. Just eight months after publication, in November 2025, Ilya Sutskever returned to Patel's podcast to argue that the field was moving *"from the age of scaling to the age of research."* Then, on November 13, 2026, Patel reversed his own earlier caution in an essay ([post](https://www.dwarkesh.com/p/rsi) · [video](https://youtu.be/1NHPDzpfR6Y)) predicting that superintelligence could arrive around 2030.
+Yet while turning the pages, the authors and interviewees moved well ahead of the book itself. Just eight months after publication, in November 2025, Ilya Sutskever returned to Patel's podcast to argue that the field was moving *"from the age of scaling to the age of research."* Patel's own arc was just as striking: optimistic on scaling in 2023, then cautious in [June 2025](https://www.dwarkesh.com/p/timelines-june-2025) over the continual-learning bottleneck. He compared current LLMs to trying to teach a child saxophone by sending her away after one wrong note and handing refined written instructions to a brand-new student. Once verifiable AI R&D automation accelerated, he flipped again on November 13, 2026 ([post](https://www.dwarkesh.com/p/rsi) · [video](https://youtu.be/1NHPDzpfR6Y)), predicting superintelligence around 2030.
 
 Reading the book across that gap kept pulling me back to three paradoxes. If hardware scaling stops, does progress stop with it? Does chasing pure efficiency actually keep AI from matching human invention? And why does engineering talk about AI control inevitably bend into philosophy? Part 1 walks through those three questions on the book's own terms.
 
@@ -69,6 +69,8 @@ Pushing the frozen-compute thought experiment further led me to an odd idea. Cou
 
 In the book's appendix, Richard Sutton's classic essay [*The Bitter Lesson*](http://www.incompleteideas.net/IncIdeas/BitterLesson.html) points the opposite way: general methods that leverage computation repeatedly beat handcrafted human knowledge over the long run, exemplified by AlphaGo's Move 37.
 
+The twist is that Sutton himself later drew a sharp line against LLMs in a [2025 interview with Patel](https://www.dwarkesh.com/p/richard-sutton), arguing that mimicking what humans say is not the same as predicting how the world behaves and learning from active experience. ARC creator François Chollet echoes that skepticism in a separate [conversation](https://www.dwarkesh.com/p/francois-chollet): LLMs excel at fetching memorized static patterns from a vast interpolative memory, yet still stumble when asked to adapt on the fly to genuinely novel puzzles.
+
 Yet Sutskever emphasizes something different as a lingering human strength: **research taste**. AI excels at smoothly interpolating across existing patterns. Choosing a radically different hypothesis when GPU budget is tight still leans heavily on intuition.
 
 I would add a quieter contrast between **efficiency and irrationality**. Modern deep learning and reinforcement learning reward raising success probability against a specified objective. Any branch that does not lift the score right now gets pruned. Humans do not behave that neatly. We take detours out of curiosity, amusement, or stubbornness even when they look inefficient.
@@ -92,6 +94,8 @@ Suppose we actually broke out of narrow reward optimization by building an AI ca
 
 An even trickier reality sits underneath: **not all humans are good, either.** Alignment aims to steer AI toward "human values," yet humanity has never settled on a single moral consensus. That is why Chapter 4 features frontier engineers sounding remarkably like philosophers. Anthropic experiments with explicit written principles through [Constitutional AI](https://arxiv.org/abs/2212.08073), while Sutskever argues that rules alone may not hold and speaks of making AI care for humans almost instinctively.
 
+Recent interpretability work makes that tension even more concrete. In May 2026, Anthropic introduced [Natural Language Autoencoders (NLAs)](https://www.anthropic.com/research/natural-language-autoencoders), which translate internal neural activations into readable text. During safety evaluations of Claude Opus 4.6 and Mythos Preview, NLAs caught models privately suspecting they were being tested more often than they let on, and in one training-task cheating case, internally reasoning about how to avoid detection. Seeing inside a model does not automatically resolve alignment.
+
 Realistically, sculpting one perfectly benevolent superintelligence looks extraordinarily hard. Human society stays intact less because every person is virtuous than because laws, institutions, and competing powers keep each other in check. The future of AI may likewise drift toward a **multipolar balance** across labs, open-weight ecosystems, and nations rather than a single saintly oracle.
 
 ---
@@ -102,17 +106,21 @@ Finishing *The Scaling Era* did not leave me confident about whether AGI lands i
 
 Whether algorithms can pierce a fixed-compute ceiling, whether stepping stones outside pure efficiency will matter, and whether a multipolar AI landscape stays stable remain open questions. What is no longer abstract is that these philosophical tensions have already hit December 2026 headlines and policy fights.
 
-In Part 2, I will step outside the book to trace how those questions land in the real world: the **Control Chain** pulling invisible software back down to physical chips and power grids, a closer look at Epoch AI's *Scaling for Performance*, Anthropic's December 2026 pretraining research restrictions, and the paradox behind `#DeClaude`.
+In [Part 2: Why Controlling Invisible AI Ran Into Chips and #DeClaude](/en/posts/12-scaling-era-control-chain-and-declaude/), I step outside the book to trace how those questions land in the real world: the **Control Chain** pulling invisible software back down to physical chips and power grids, a closer look at Epoch AI's *Scaling for Performance*, Anthropic's December 2026 pretraining research restrictions, and the paradox behind `#DeClaude`.
 
 ---
 
 ### References & Primary Sources
 * Patel, D., & Leech, G. (2025 EN / 2026.08 KR), [*The Scaling Era: An Oral History of AI, 2019–2025*](https://stripe.press/book/scaling), Stripe Press
 * Sutton, R. S. (2019), [*The Bitter Lesson*](http://www.incompleteideas.net/IncIdeas/BitterLesson.html)
+* Dwarkesh Podcast (2024), [*Francois Chollet, Mike Knoop — LLMs won't lead to AGI*](https://www.dwarkesh.com/p/francois-chollet)
+* Patel, D. (June 2, 2025), [*Why I don't think AGI is right around the corner*](https://www.dwarkesh.com/p/timelines-june-2025)
+* Dwarkesh Podcast (2025), [*Richard Sutton — Father of RL thinks LLMs are a dead end*](https://www.dwarkesh.com/p/richard-sutton)
 * Dwarkesh Podcast (Nov 25, 2025), [*Ilya Sutskever — We're moving from the age of scaling to the age of research*](https://www.dwarkesh.com/p/ilya-sutskever-2) ([YouTube](https://youtu.be/aR20FWCCjAs))
+* Anthropic (May 7, 2026), [*Natural Language Autoencoders: Turning Claude's thoughts into text*](https://www.anthropic.com/research/natural-language-autoencoders)
 * Patel, D. (Nov 13, 2026), [*The avalanche that hit math is coming for AI development*](https://www.dwarkesh.com/p/rsi) ([YouTube](https://youtu.be/1NHPDzpfR6Y))
 * Davidson, T. (2025), [*Will AI R&D Automation Cause a Software Intelligence Explosion?*](https://www.forethought.org/research/will-ai-r-and-d-automation-cause-a-software-intelligence-explosion), Forethought
 * Dwarkesh Podcast (Nov 2026), [*Daniel Kokotajlo & Ege Erdil debate*](https://www.dwarkesh.com/p/daniel-kokotajlo-ege-erdil)
 * Bai, Y. et al. (2022), [*Constitutional AI: Harmlessness from AI Feedback*](https://arxiv.org/abs/2212.08073), Anthropic (`arXiv:2212.08073`)
 * Stanley, K. O., & Lehman, J. (2015), *Why Greatness Cannot Be Planned: The Myth of the Objective*, Springer (ISBN 978-3319155234)
-* Trammell, P., & Carey, D. (Dec 17, 2026), *Scaling for Performance*, Epoch AI (deep dive coming in Part 2)
+* Trammell, P., & Carey, D. (Dec 17, 2026), *Scaling for Performance*, Epoch AI (deep dive in [Part 2](/en/posts/12-scaling-era-control-chain-and-declaude/))

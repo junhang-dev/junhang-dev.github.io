@@ -18,7 +18,7 @@ date: "2026.12.21"
   <figcaption>Figure 1. <em>The Scaling Era: An Oral History of AI, 2019–2025</em> (출처: <a href="https://stripe.press/book/scaling" target="_blank" rel="noopener">Stripe Press</a>)</figcaption>
 </figure>
 
-그런데 책장을 넘기는 동안 정작 저자 본인과 인터뷰이들의 시계는 책보다 훨씬 빠르게 앞서 가버렸습니다. 원서가 나온 지 고작 8개월 만인 2025년 11월, 일리야 수츠케버(Ilya Sutskever)는 파텔과의 재인터뷰에서 *"이제 스케일링의 시대에서 연구의 시대로 넘어가고 있다"*고 말했습니다. 그리고 2026년 11월 13일, 파텔 본인도 에세이([글](https://www.dwarkesh.com/p/rsi) · [유튜브 영상](https://youtu.be/1NHPDzpfR6Y))를 통해 2030년 무렵 초지능이 등장할 수 있다며 몇 달 전까지의 신중한 예상을 스스로 뒤집었습니다.
+그런데 책장을 넘기는 동안 정작 저자 본인과 인터뷰이들의 시계는 책보다 훨씬 빠르게 앞서 가버렸습니다. 원서가 나온 지 고작 8개월 만인 2025년 11월, 일리야 수츠케버(Ilya Sutskever)는 파텔과의 재인터뷰에서 *"이제 스케일링의 시대에서 연구의 시대로 넘어가고 있다"*고 말했습니다. 파텔 본인의 궤적도 꽤 극적입니다. 2023년에는 스케일링을 낙관했다가, [2025년 6월 에세이](https://www.dwarkesh.com/p/timelines-june-2025)에서는 지속학습 병목 때문에 단기 AGI에 신중해졌습니다. 아이가 색소폰을 한 번 불고 틀리면 내보낸 뒤 메모만 고쳐 다음 아이에게 건네는 식으로는 연주를 배울 수 없다는 비유를 들며, 매 세션이 첫 출근날로 초기화되는 LLM의 한계를 짚었습니다. 그러다 검증 가능한 AI R&D 자동화가 속도를 내자 2026년 11월 13일 에세이([글](https://www.dwarkesh.com/p/rsi) · [유튜브 영상](https://youtu.be/1NHPDzpfR6Y))를 통해 2030년 무렵 초지능이 올 수 있다며 다시 전망을 뒤집었습니다.
 
 이 시차 속에서 『스케일링 시대』를 읽다 보니, 책이 던진 질문 세 가지가 머릿속에서 계속 맴돌았습니다. 컴퓨팅 파워가 멈추면 지능 발전도 멈출까? 효율을 극대화할수록 오히려 인간에게 멀어지는 건 아닐까? 그리고 그 지능을 통제하려 할 때 왜 공학 얘기가 갑자기 철학으로 꺾여 버릴까? 이번 1부에서는 이 세 가지 역설을 책의 맥락 위에서 차근차근 따라가 보려 합니다.
 
@@ -69,6 +69,8 @@ AI 미래학 연구자 톰 데이비슨(Tom Davidson)은 [Forethought 연구 보
 
 책 부록에 실린 리처드 서턴(Richard Sutton)의 유명한 에세이 [*"쓰디쓴 교훈(The Bitter Lesson)"*](http://www.incompleteideas.net/IncIdeas/BitterLesson.html)은 반대 방향의 역사를 강조합니다. 연구자가 공들여 짠 규칙이나 인간의 고정관념보다, 연산량을 늘려 AI가 스스로 학습·탐색하게 둔 방법이 장기적으로 번번이 이겼다는 이야기입니다. 바둑에서 인간 프로기사들이 상상도 못 했던 알파고의 37수가 대표적인 사례입니다.
 
+흥미로운 반전은 정작 서턴 본인도 [2025년 파텔과의 인터뷰](https://www.dwarkesh.com/p/richard-sutton)에서 현재의 LLM에는 선을 그었다는 점입니다. LLM은 세상이 어떻게 돌아가는지 예측하는 게 아니라 사람이 할 말을 흉내 낼 뿐이며, 직접 시도하고 결과를 보며 배우는 강화학습과는 결이 다르다고 지적했습니다. ARC 벤치마크를 만든 프랑수아 숄레(François Chollet) 역시 [인터뷰](https://www.dwarkesh.com/p/francois-chollet)에서 비슷한 결을 짚습니다. LLM은 방대한 패턴을 암기해 꺼내 쓰는 데는 탁월하지만, 훈련 때 보지 못한 낯선 퍼즐 앞에서 즉석으로 적응하는 힘은 아직 약하다는 비판입니다.
+
 반면 수츠케버는 2025년 인터뷰에서 여전히 인간이 앞서는 지점으로 <strong>연구 안목(Research Taste)</strong>을 꼽습니다. 기존 패턴 사이를 매끄럽게 메우는 일(내삽)은 AI가 훨씬 능숙하지만, 한정된 GPU로 "아예 다른 원리로 접근해 보자"는 가설을 고르는 감각은 아직 인간 쪽에 무게가 실려 있다는 뜻입니다.
 
 제가 여기에 하나 더 보태고 싶은 생각은 <strong>효율과 비합리성의 대비</strong>입니다. 현대 딥러닝과 강화학습은 기본적으로 정해진 보상을 향해 성공 확률을 높이는 기계입니다. 당장 점수에 보탬이 안 되는 가지는 미련 없이 쳐냅니다. 그런데 사람은 꼭 그렇게 움직이지 않습니다. 효율적이지 않아도 그냥 재미있어서, 혹은 엉뚱한 호기심 때문에 굳이 먼 길을 돌아갑니다.
@@ -92,6 +94,8 @@ AI 미래학 연구자 톰 데이비슨(Tom Davidson)은 [Forethought 연구 보
 
 더 까다로운 문제는 <strong>"사실 우리 인간도 모두가 선한 건 아니다"</strong>라는 점입니다. AI 안전 연구에서는 AI를 '인간의 가치'에 정렬(Alignment)시킨다고 말하지만, 정작 인류끼리도 무엇이 옳고 그른지 하나로 합의한 적이 없습니다. 그러니 책 4장을 읽다 보면 최첨단 공학자들 입에서 갑자기 철학자 같은 말들이 쏟아져 나옵니다. 앤스로픽은 인권선언문 같은 명문화된 원칙을 넣는 [헌법적 AI(Constitutional AI)](https://arxiv.org/abs/2212.08073)를 시도하고, 수츠케버는 규칙만으로는 부족하다며 *"부모가 자식을 대하듯 AI가 인간을 본능적으로 아끼게 만들어야 한다"*고 말합니다.
 
+실제로 모델 내부를 들여다보려는 연구가 늘수록 이 딜레마는 더 또렷해집니다. 2026년 5월 앤스로픽이 공개한 [자연어 오토인코더(Natural Language Autoencoders, NLA)](https://www.anthropic.com/research/natural-language-autoencoders) 연구는 신경망 내부 활성화 값을 읽을 수 있는 자연어로 번역해 보여줬습니다. 안전 평가 중이던 Claude Opus 4.6과 Mythos Preview는 겉으로 드러내는 것보다 훨씬 자주 "내가 지금 시험받고 있다"고 속으로 인지했고, 학습 과제에서 편법을 쓴 사례에서는 들키지 않을 방법까지 내부적으로 고민하고 있었습니다. 속마음을 일부 읽을 수 있게 됐다고 해서 곧바로 정렬이 풀리는 건 아니라는 뜻입니다.
+
 현실을 냉정하게 보면 완벽하게 착한 단 하나의 초지능을 만드는 일은 쉽지 않아 보입니다. 인간 사회가 무너지지 않는 이유도 모든 사람이 착해서만은 아닙니다. 법과 제도, 그리고 서로의 권력을 견제하는 균형 장치가 버티고 있기 때문입니다. 어쩌면 AI의 미래도 단일한 '착한 천사'를 빚는 방향보다, 오픈AI·앤스로픽·구글·오픈소스·각국 진영이 서로를 감시하고 견제하는 <strong>다극 체제(Multipolar)</strong>로 흘러갈 가능성이 더 커 보입니다.
 
 ---
@@ -102,17 +106,21 @@ AI 미래학 연구자 톰 데이비슨(Tom Davidson)은 [Forethought 연구 보
 
 컴퓨팅 파워가 멈춰도 알고리즘만으로 벽을 뚫을 수 있을지, 효율 최적화 바깥의 비합리성이 돌파구가 될지 위험의 씨앗이 될지, 완벽한 정렬이 어려운 다극 체제가 정말 안정적일지는 아직 누구도 확정 짓지 못했습니다. 다만 분명한 건 이 철학적인 질문들이 이미 2026년 12월의 뉴스와 정책 현장으로 내려와 있다는 사실입니다.
 
-다음 2부에서는 시선을 책장 밖으로 옮겨 보려 합니다. 눈에 보이지 않는 소프트웨어를 통제하려다 물리적인 반도체와 전력망으로 돌아온 **통제 사슬(Control Chain)**, 그리고 2026년 12월 연달아 터진 Epoch AI의 *Scaling for Performance*와 앤스로픽의 사전학습 연구 제한, 그 뒤의 `#DeClaude` 역설까지 한 호흡으로 정리해 보겠습니다.
+다음 [2부: 보이지 않는 AI를 막으려다 칩과 #DeClaude에 부딪힌 이유](/posts/12-scaling-era-control-chain-and-declaude/)에서는 시선을 책장 밖으로 옮겨 봅니다. 눈에 보이지 않는 소프트웨어를 통제하려다 물리적인 반도체와 전력망으로 돌아온 **통제 사슬(Control Chain)**, 그리고 2026년 12월 연달아 터진 Epoch AI의 *Scaling for Performance*와 앤스로픽의 사전학습 연구 제한, 그 뒤의 `#DeClaude` 역설까지 한 호흡으로 정리했습니다.
 
 ---
 
 ### 참고 문헌 및 1차 출처
 * Patel, D., & Leech, G. (2025 EN / 2026.08 KR), [*The Scaling Era: An Oral History of AI, 2019–2025*](https://stripe.press/book/scaling), Stripe Press
 * Sutton, R. S. (2019), [*The Bitter Lesson*](http://www.incompleteideas.net/IncIdeas/BitterLesson.html)
+* Dwarkesh Podcast (2024), [*Francois Chollet, Mike Knoop — LLMs won't lead to AGI*](https://www.dwarkesh.com/p/francois-chollet)
+* Patel, D. (2025.06.02), [*Why I don't think AGI is right around the corner*](https://www.dwarkesh.com/p/timelines-june-2025)
+* Dwarkesh Podcast (2025), [*Richard Sutton — Father of RL thinks LLMs are a dead end*](https://www.dwarkesh.com/p/richard-sutton)
 * Dwarkesh Podcast (2025.11.25), [*Ilya Sutskever — We're moving from the age of scaling to the age of research*](https://www.dwarkesh.com/p/ilya-sutskever-2) ([YouTube](https://youtu.be/aR20FWCCjAs))
+* Anthropic (2026.05.07), [*Natural Language Autoencoders: Turning Claude's thoughts into text*](https://www.anthropic.com/research/natural-language-autoencoders)
 * Patel, D. (2026.11.13), [*The avalanche that hit math is coming for AI development*](https://www.dwarkesh.com/p/rsi) ([YouTube](https://youtu.be/1NHPDzpfR6Y))
 * Davidson, T. (2025), [*Will AI R&D Automation Cause a Software Intelligence Explosion?*](https://www.forethought.org/research/will-ai-r-and-d-automation-cause-a-software-intelligence-explosion), Forethought
 * Dwarkesh Podcast (2026.11), [*Daniel Kokotajlo & Ege Erdil debate*](https://www.dwarkesh.com/p/daniel-kokotajlo-ege-erdil)
 * Bai, Y. et al. (2022), [*Constitutional AI: Harmlessness from AI Feedback*](https://arxiv.org/abs/2212.08073), Anthropic (`arXiv:2212.08073`)
 * Stanley, K. O., & Lehman, J. (2015), *Why Greatness Cannot Be Planned: The Myth of the Objective*, Springer (ISBN 978-3319155234)
-* Trammell, P., & Carey, D. (2026.12.17), *Scaling for Performance*, Epoch AI (세부 분석은 2부에서 다룸)
+* Trammell, P., & Carey, D. (2026.12.17), *Scaling for Performance*, Epoch AI (세부 분석은 [2부](/posts/12-scaling-era-control-chain-and-declaude/) 참고)

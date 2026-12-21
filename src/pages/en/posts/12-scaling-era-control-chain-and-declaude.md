@@ -64,13 +64,15 @@ On December 17, 2026, Philip Trammell and Daniel Carey (Epoch AI / Stanford Digi
   <figcaption>Figure 3. <em>Scaling for Performance</em> (Dec 2026) separates loss efficiency (<em>A</em><sup>L</sup>) from performance per inference FLOP (<em>A</em><sup>P</sup>), raising the estimated bar for a software intelligence explosion by roughly 41%.</figcaption>
 </figure>
 
-Once plugged separately into scaling-law accounting, the threshold required for a pure software intelligence explosion jumps **roughly 41% higher** than simpler models suggested. That does not rule out faster AI R&D, yet it restores real weight to inference compute and physical hardware constraints.
+Once plugged separately into scaling-law accounting, the threshold required for a pure software intelligence explosion jumps **roughly 41% higher** than simpler models suggested. Trammell and Carey also note that separating sample efficiency ($A_D$) from parameter efficiency ($A_N$) and runtime performance efficiency ($A^P$) clarifies why cutting training loss does not automatically translate into explosive capability per inference FLOP. That does not rule out faster AI R&D, yet it restores real weight to inference compute and physical hardware constraints.
 
 ---
 
 ## 3. Layer 2: Blocking AI R&D and the `#DeClaude` Paradox
 
 If chip controls leak around the edges, the next defensive lever is restricting **a model's ability to accelerate the next generation of AI.** Anthropic's mid-December 2026 announcements put that second layer into public view.
+
+Independent audits a month earlier helped frame the shift. In a [November 5, 2026 assessment of Anthropic](https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment/), METR estimated that by October 2026 Anthropic was improving model capabilities on well-specified tasks at roughly **2x** its 2024–2025 pace (1.3–3x uncertainty range), with a majority likely tied to internal AI use in R&D. Crucially, Anthropic redacted a majority of the most informative underlying evidence to avoid accelerating rivals, leaving outsiders unable to inspect it directly. A follow-up [Q4 capability report on November 20](https://metr.org/blog/2026-11-20-q4-2026-capability-update/) added that public models are doubling roughly every 3.6 months on verifiable optimization tasks while still lagging human experts on long-feedback, hard-to-verify judgment.
 
 First, on December 10, Anthropic published [updates to its August Risk Report](https://www.anthropic.com/news/risk-report-updates), shifting automated AI R&D risk from "low" to "uncertain." Eight days later, on December 18, Co-founder and Responsible Scaling Officer Sam McCandlish announced in [*Expanding our safeguards on AI research*](https://www.anthropic.com/news/expanding-safeguards-ai-research) that public versions of its next Opus model will **block LLM pretraining research** (covering data, tokenizers, architectures, optimizers, and scaling laws), alongside training adjustments to slow how fast public models improve at LLM R&D. *(The same month, Anthropic also joined a [cryptography statement](https://www.anthropic.com/news/joint-statement-cryptography) drawing clearer boundaries around cryptographic attack risks.)*
 
@@ -79,6 +81,8 @@ Almost immediately, **`#DeClaude`** cancellation posts surged across social medi
 1. **Ladder-pulling fears and subscriber frustration:** Crucially, Anthropic's **internal research models remain exempt** from the block. Most paying subscribers joining `#DeClaude` are not training foundation models themselves, yet restricting paid tools while keeping unrestricted versions in-house fed both frustration and accusations of regulatory capture.
 2. **The transparency paradox:** Rival labs can quietly hold back stronger internal models or filter prompts silently without writing a headline policy post. Openly codifying the restriction drew concentrated fire onto the company that said it out loud.
 3. **A second prisoner's dilemma:** Just like chip controls, unilateral R&D brakes collide with competitors and open-weight ecosystems operating without them. As long as labs fear falling behind, voluntary slowdowns face fierce structural pressure.
+
+In a [December 2, 2026 essay](https://www.dwarkesh.com/p/no-internal-external-gap), Dwarkesh Patel sharpens that asymmetry into a governance critique. He considers restricting public models from frontier ML research defensible, yet attacks the gap between secret internal models and public releases with a blunt analogy: saying a model is too dangerous for public use while trusting it to build its own successor is *"like saying your pit bull is too dangerous to bring along to the park, so you're leaving it home alone with your baby."* Keeping frontier RSI behind closed doors denies governments and the public the visibility needed to act.
 
 <figure>
   <img src="/images/ai-control-chain-paradox.en.svg" alt="Two-layer control chain diagram showing physical compute governance, AI R&D limits, bypass pressures, and #DeClaude backlash" loading="lazy" />
@@ -89,7 +93,7 @@ Almost immediately, **`#DeClaude`** cancellation posts surged across social medi
 
 ## Closing: Stepping Back From Both Parts
 
-Placed side by side, Part 1's philosophy and Part 2's December 2026 headlines balance each other out. Read only lab announcements and an intelligence explosion sounds imminent. Look at *Scaling for Performance* and stalled power-grid permits, and real-world friction remains remarkably thick.
+Placed side by side, Part 1's philosophy and Part 2's December 2026 headlines balance each other out. Read only lab announcements and an intelligence explosion sounds imminent. Look at *Scaling for Performance* and stalled power-grid permits, and real-world friction remains remarkably thick. Labor markets show a similar lag: according to [Anthropic's December 15, 2026 Economic Index report](https://www.anthropic.com/research/economic-index-december-2026-report), US labor productivity in AI-exposed industries rose over 20% since late 2022 (versus 3% elsewhere), yet headline unemployment and wages show little visible divergence so far, even as early undercurrents like slower junior hiring and a nearly 20% drop in US four-year computing-major enrollments since 2024 begin to appear.
 
 The habit worth keeping after *The Scaling Era* is simple: **always separate what research demos show is possible from what power grids, laws, and markets allow to deploy.** In a moment when rhetoric oscillates between alarm and acceleration, tracking the actual physical bottlenecks and separated metrics stays far more grounding than chasing headlines.
 
@@ -100,9 +104,13 @@ The habit worth keeping after *The Scaling Era* is simple: **always separate wha
 ### References & Primary Sources
 * Epoch AI (Dec 2026), [Data on AI data centers](https://epoch.ai/data/ai-data-centers) (`Colossus 2`, `New Carlisle` IT power estimates)
 * Trammell, P., & Carey, D. (Dec 17, 2026), *Scaling for Performance*, Epoch AI / Stanford Digital Economy Lab
+* METR (Nov 5, 2026), [*Independent Assessment of AI R&D Acceleration at Anthropic in October 2026*](https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment/)
 * Patel, D. (Nov 13, 2026), [*The avalanche that hit math is coming for AI development*](https://www.dwarkesh.com/p/rsi) ([YouTube](https://youtu.be/1NHPDzpfR6Y))
+* METR (Nov 20, 2026), [*AI R&D-relevant model capabilities are improving rapidly and are getting harder to measure*](https://metr.org/blog/2026-11-20-q4-2026-capability-update/)
 * Dwarkesh Podcast (Nov 2026), [*AI researchers debate what we should do next — Daniel Kokotajlo & Ege Erdil*](https://www.dwarkesh.com/p/daniel-kokotajlo-ege-erdil)
+* Patel, D. (Dec 2, 2026), [*Anthropic & OpenAI should release their secret internal models*](https://www.dwarkesh.com/p/no-internal-external-gap)
 * Anthropic (Dec 10, 2026), [*Updating the alignment and AI R&D risk assessments from our August Risk Report*](https://www.anthropic.com/news/risk-report-updates)
+* Anthropic (Dec 15, 2026), [*Anthropic Economic Index report: Undercurrents*](https://www.anthropic.com/research/economic-index-december-2026-report)
 * Anthropic (Dec 18, 2026), [*Expanding our safeguards on AI research*](https://www.anthropic.com/news/expanding-safeguards-ai-research) (Sam McCandlish)
 * Anthropic (Dec 2026), [*Joint statement on cryptography*](https://www.anthropic.com/news/joint-statement-cryptography)
 * Wikimedia Commons, [*File:Silicon Wafer 20190210.jpg*](https://commons.wikimedia.org/wiki/File:Silicon_Wafer_20190210.jpg) (CC BY-SA 2.0)
