@@ -42,6 +42,8 @@ Services like Amazon S3 or Google Cloud's Cloud Storage (GCS), BigQuery, and Ver
   <figcaption>Figure 1. Top: the 2019 Capital One flow where neither firewall nor IAM was bypassed—a valid key walked out. Bottom: industry responses combining key reduction (Netflix Repokid · IMDSv2) with cloud data perimeters (AWS · GCP)</figcaption>
 </figure>
 
+Nor is 2019 a museum piece. In 2024, the [UNC5537 campaign targeting Snowflake customer environments](https://cloud.google.com/blog/topics/threat-intelligence/unc5537-snowflake-data-theft-extortion) repeated the exact same pattern at enterprise data-warehouse scale—no software vulnerability, just stolen valid credentials combined with missing MFA and network/data perimeters. Entering 2025–2026, as organizations wire **RAG pipelines and AI agents (with MCP and tool calling)** straight into internal data ([OWASP Top 10 for LLM Applications](https://owasp.org/www-project-top-10-for-large-language-model-applications/)), a single overly broad service account or missing document ACL lets prompt injection pull sensitive records straight across boundaries. Asking *"where do we stop a valid key?"* is more urgent in 2026 than it was in 2019.
+
 ---
 
 ## 2. Three Industry Responses to the Same Blind Spot
@@ -51,12 +53,12 @@ What makes this space interesting is that major tech companies and cloud provide
 ### ① Automatically Shrinking the Key — Netflix (`Aardvark` · `Repokid`)
 Keeping least-privilege IAM clean by hand almost never survives rapid engineering growth. Someone adds a broad permission to unblock a launch, and nobody remembers to revoke it afterward.
 
-Netflix's security team automated the cleanup with [Aardvark and Repokid](https://netflixtechblog.com/introducing-aardvark-and-repokid-db75be9ed7eb). By tracking real API usage logs, Repokid strips unused IAM permissions automatically after an observation window while monitoring CloudTrail for anomalies. If a credential leaks, the blast radius is dramatically smaller.
+Netflix's security team automated the cleanup with [Repokid (GitHub open source)](https://github.com/Netflix/repokid) alongside Aardvark. By tracking real API usage logs, Repokid strips unused IAM permissions automatically after an observation window while monitoring CloudTrail for anomalies. If a credential leaks, the blast radius is dramatically smaller.
 
 Yet one gap remains: if a workload *legitimately* needs read access to sensitive data and that exact key leaks, shrinking unused permissions alone cannot stop in-scope exfiltration.
 
 ### ② Building a Data Perimeter With Policy Conditions — AWS (`IMDSv2` · Data Perimeter)
-Immediately after Capital One, AWS introduced session-oriented **IMDSv2** tokens to block simple SSRF metadata fetches. It then formalized the [Building a Data Perimeter on AWS](https://docs.aws.amazon.com/whitepapers/latest/building-a-data-perimeter-on-aws/introduction.html) whitepaper and [security blog series](https://aws.amazon.com/blogs/security/establishing-a-data-perimeter-on-aws-overview/).
+Immediately after Capital One, AWS introduced session-oriented **IMDSv2** tokens to block simple SSRF metadata fetches. It then formalized the [Building a Data Perimeter on AWS](https://docs.aws.amazon.com/whitepapers/latest/building-a-data-perimeter-on-aws/introduction.html) whitepaper to codify defensive guardrails.
 
 The guiding rule is crisp: ensure *trusted identities* access *trusted resources* only from *expected networks*. Practically, teams combine `SCPs`, `RCPs`, VPC endpoint policies, and resource policies using condition keys such as `aws:PrincipalOrgID` and `aws:SourceVpc`. It fits multi-account AWS setups flexibly, though keeping consistent guardrails across dozens of accounts and services demands steady governance discipline.
 
@@ -110,9 +112,10 @@ For enterprises just bringing cloud and AI into production, the most practical q
 
 ### References & Primary Sources
 * AWS Security Whitepaper, [Building a Data Perimeter on AWS](https://docs.aws.amazon.com/whitepapers/latest/building-a-data-perimeter-on-aws/introduction.html)
-* AWS Security Blog, [Establishing a Data Perimeter on AWS: Overview](https://aws.amazon.com/blogs/security/establishing-a-data-perimeter-on-aws-overview/)
-* Netflix TechBlog, [Introducing Aardvark and Repokid: AWS Least Privilege for Distributed, High-Velocity Development](https://netflixtechblog.com/introducing-aardvark-and-repokid-db75be9ed7eb)
+* Netflix Open Source, [Repokid (GitHub)](https://github.com/Netflix/repokid)
 * Google Research, [BeyondCorp: A New Approach to Enterprise Security](https://research.google/pubs/beyondcorp-a-new-approach-to-enterprise-security/)
+* Mandiant / Google Cloud Threat Intelligence, [UNC5537 Targets Snowflake Customer Instances for Data Theft and Extortion](https://cloud.google.com/blog/topics/threat-intelligence/unc5537-snowflake-data-theft-extortion)
+* OWASP, [Top 10 for Large Language Model Applications](https://owasp.org/www-project-top-10-for-large-language-model-applications/)
 * Spotify Engineering, [Designing the Spotify perimeter](https://engineering.atspotify.com/2015/10/designing-the-spotify-perimeter/)
 * Google Cloud Docs, [VPC Service Controls overview](https://cloud.google.com/vpc-service-controls/docs/overview)
 * Google Cloud Docs, [Shared VPC overview](https://cloud.google.com/vpc/docs/shared-vpc)

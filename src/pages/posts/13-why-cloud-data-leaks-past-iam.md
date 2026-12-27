@@ -42,6 +42,8 @@ AWS S3나 Google Cloud의 Cloud Storage(GCS)·BigQuery·Vertex AI 같은 관리�
   <figcaption>Figure 1. 상: 방화벽과 IAM을 우회하지 않고 정상 열쇠로 데이터가 빠져나간 2019년 Capital One 패턴 / 하: 열쇠 자체를 줄이고(Netflix Repokid · IMDSv2) 관리형 API 바깥에 데이터 경계(AWS Data Perimeter · GCP VPC-SC)를 세운 업계의 해법</figcaption>
 </figure>
 
+물론 2019년 사건을 옛날 이야기로만 넘길 수는 없습니다. 2024년 전 세계 기업 데이터 웨어하우스 환경을 노린 <a href="https://cloud.google.com/blog/topics/threat-intelligence/unc5537-snowflake-data-theft-extortion">UNC5537(Snowflake 고객사 표적) 캠페인</a>에서도 소프트웨어 취약점 하나 없이, 유출된 정상 자격증명과 미흡한 MFA·네트워크/데이터 경계의 빈틈만으로 대규모 데이터 반출이 반복됐습니다. 여기에 2025~2026년 들어 기업들이 <strong>RAG와 AI 에이전트(MCP·툴 호출)</strong>를 사내 데이터에 직접 연결하기 시작하면서(<a href="https://owasp.org/www-project-top-10-for-large-language-model-applications/">OWASP Top 10 for LLM Applications</a>), 과도한 서비스 계정 권한이나 빠진 문서 ACL 하나가 프롬프트 인젝션 한 번으로 기밀 반출 통로가 되는 위험까지 겹쳤습니다. '정상 열쇠가 뚫렸을 때 어디서 멈춰 세울 것인가'라는 질문은 오히려 2019년보다 지금이 더 절박합니다.
+
 ---
 
 ## 2. 같은 구멍을 막는 세 가지 해법: Netflix · AWS · Google Cloud
@@ -51,12 +53,12 @@ AWS S3나 Google Cloud의 Cloud Storage(GCS)·BigQuery·Vertex AI 같은 관리�
 ### ① 열쇠 자체를 자동으로 깎아내기 — Netflix (`Aardvark` · `Repokid`)
 사람이 손으로 최소 권한(Least Privilege)을 유지하는 일은 조직이 조금만 커져도 거의 불가능합니다. 일단 에러가 나니 임시로 넓은 권한을 붙여 두고, 배포가 끝나면 아무도 회수하지 않기 때문입니다.
 
-Netflix 보안 팀은 <a href="https://netflixtechblog.com/introducing-aardvark-and-repokid-db75be9ed7eb">Aardvark와 Repokid</a>라는 도구를 만들어 이 문제를 자동화했습니다. 90일 동안 한 번도 쓰이지 않은 IAM 권한을 실제 API 호출 로그로 찾아내 주기적으로 깎아내고, 동시에 CloudTrail 로그에서 비정상 호출을 감시합니다. 공격자가 열쇠를 훔치더라도 <strong>피해 반경(Blast Radius)</strong>을 확 줄여 주는 영리한 방법입니다.
+Netflix 보안 팀은 <a href="https://github.com/Netflix/repokid">Repokid (GitHub 오픈소스)</a>와 Aardvark라는 도구를 만들어 이 문제를 자동화했습니다. 90일 동안 한 번도 쓰이지 않은 IAM 권한을 실제 API 호출 로그로 찾아내 주기적으로 깎아내고, 동시에 CloudTrail 로그에서 비정상 호출을 감시합니다. 공격자가 열쇠를 훔치더라도 <strong>피해 반경(Blast Radius)</strong>을 확 줄여 주는 영리한 방법입니다.
 
 다만 한계도 분명합니다. 만약 어떤 서비스 계정이 <em>업무상 진짜로</em> 민감한 버킷 읽기 권한이 필요하고, 바로 그 열쇠가 유출됐다면? 권한을 아무리 깔끔하게 줄여 놔도 "정상 권한 내 반출"은 여전히 막기 어렵습니다.
 
 ### ② 정책 조건키로 '데이터 경계' 짜기 — AWS (`IMDSv2` · Data Perimeter)
-Capital One 사건 직후 AWS는 메타데이터 서비스에 세션 토큰 방식을 강제하는 <strong>IMDSv2</strong>를 내놔 SSRF 직격 경로를 먼저 닫았습니다. 그리고 여기서 한 걸음 더 나아가 <a href="https://docs.aws.amazon.com/whitepapers/latest/building-a-data-perimeter-on-aws/introduction.html">Building a Data Perimeter on AWS</a> 백서와 <a href="https://aws.amazon.com/blogs/security/establishing-a-data-perimeter-on-aws-overview/">보안 블로그 시리즈</a>로 <strong>데이터 경계(Data Perimeter)</strong> 프레임워크를 공식화했습니다.
+Capital One 사건 직후 AWS는 메타데이터 서비스에 세션 토큰 방식을 강제하는 <strong>IMDSv2</strong>를 내놔 SSRF 직격 경로를 먼저 닫았습니다. 그리고 여기서 한 걸음 더 나아가 <a href="https://docs.aws.amazon.com/whitepapers/latest/building-a-data-perimeter-on-aws/introduction.html">Building a Data Perimeter on AWS</a> 공식 백서로 <strong>데이터 경계(Data Perimeter)</strong> 프레임워크를 정립했습니다.
 
 핵심 문장은 아주 직관적입니다. <em>"신뢰할 수 있는 신원(Trusted Identities)만, 예상된 네트워크(Expected Networks)에서, 신뢰할 수 있는 리소스(Trusted Resources)에 접근하게 한다."</em> 이를 구현하기 위해 AWS는 조직 단위 정책(<code>SCP</code>, <code>RCP</code>), VPC Endpoint 정책, S3 버킷 리소스 정책에 <code>aws:PrincipalOrgID</code>, <code>aws:SourceVpc</code> 같은 조건키를 촘촘히 결합합니다. 기존 멀티 어카운트 환경에 매우 유연하게 맞물리지만, 계정이 수십 개로 늘어나고 서비스마다 정책 형식이 달라지면 <strong>일관된 가드레일을 빠짐없이 유지·감사하는 거버넌스 부담</strong>이 커집니다.
 
@@ -110,9 +112,10 @@ Google Cloud는 이 지점에서 조금 다른 설계 철학을 택했습니다.
 
 ### 참고 문헌 및 1차 출처
 * AWS Security Whitepaper, [Building a Data Perimeter on AWS](https://docs.aws.amazon.com/whitepapers/latest/building-a-data-perimeter-on-aws/introduction.html)
-* AWS Security Blog, [Establishing a Data Perimeter on AWS: Overview](https://aws.amazon.com/blogs/security/establishing-a-data-perimeter-on-aws-overview/)
-* Netflix TechBlog, [Introducing Aardvark and Repokid: AWS Least Privilege for Distributed, High-Velocity Development](https://netflixtechblog.com/introducing-aardvark-and-repokid-db75be9ed7eb)
+* Netflix Open Source, [Repokid (GitHub)](https://github.com/Netflix/repokid)
 * Google Research, [BeyondCorp: A New Approach to Enterprise Security](https://research.google/pubs/beyondcorp-a-new-approach-to-enterprise-security/)
+* Mandiant / Google Cloud Threat Intelligence, [UNC5537 Targets Snowflake Customer Instances for Data Theft and Extortion](https://cloud.google.com/blog/topics/threat-intelligence/unc5537-snowflake-data-theft-extortion)
+* OWASP, [Top 10 for Large Language Model Applications](https://owasp.org/www-project-top-10-for-large-language-model-applications/)
 * Spotify Engineering, [Designing the Spotify perimeter](https://engineering.atspotify.com/2015/10/designing-the-spotify-perimeter/)
 * Google Cloud Docs, [VPC Service Controls overview](https://cloud.google.com/vpc-service-controls/docs/overview)
 * Google Cloud Docs, [Shared VPC overview](https://cloud.google.com/vpc/docs/shared-vpc)
