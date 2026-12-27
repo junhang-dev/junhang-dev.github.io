@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 296" width="100%">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; }
+      .f1 { fill: #e5e7eb; stroke: #4b5563; stroke-width: 1.3; }
+      .f2 { fill: #f3f4f6; stroke: #4b5563; stroke-width: 1.3; }
+      .f3 { fill: #f3f4f6; stroke: #4b5563; stroke-width: 1.3; }
+      .f4 { fill: #f3f4f6; stroke: #4b5563; stroke-width: 1.3; }
+      .f5 { fill: #ecfdf5; stroke: #059669; stroke-width: 1.7; }
+      .h { font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", sans-serif; font-size: 13px; font-weight: 700; fill: #111827; }
+      .ft { font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", sans-serif; font-size: 11.5px; font-weight: 700; fill: #111827; }
+      .ftg { font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", sans-serif; font-size: 11.5px; font-weight: 700; fill: #047857; }
+      .s { font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", sans-serif; font-size: 10.5px; font-weight: 500; fill: #4b5563; }
+    </style>
+  </defs>
+
+  <rect width="760" height="296" class="bg" />
+  <text x="24" y="26" class="h">엔터프라이즈 RAG 탈락 퍼널: "데모 3일 → 프로덕션 6개월"의 4개 관문</text>
+
+  <!-- Stage 1 -->
+  <rect x="44" y="44" width="672" height="40" rx="4" class="f1" />
+  <text x="380" y="68" text-anchor="middle" class="ft">Day 3 · 사내 문서 벡터 DB + LLM 데모 (회의실 호평)</text>
+
+  <!-- Stage 2 -->
+  <rect x="96" y="92" width="568" height="40" rx="4" class="f2" />
+  <text x="380" y="116" text-anchor="middle" class="ft">Gate 1 · 문서 접근 권한(ACL) 동기화 (Zanzibar 난제)</text>
+
+  <!-- Stage 3 -->
+  <rect x="148" y="140" width="464" height="40" rx="4" class="f3" />
+  <text x="380" y="164" text-anchor="middle" class="ft">Gate 2 · 누락 조건 되묻기 &amp; 출처 강제 (신뢰 붕괴 방지)</text>
+
+  <!-- Stage 4 -->
+  <rect x="200" y="188" width="360" height="40" rx="4" class="f4" />
+  <text x="380" y="212" text-anchor="middle" class="ft">Gate 3 · 건당 비용(Unit Cost) · 보안 경계 승인</text>
+
+  <!-- Stage 5 -->
+  <rect x="252" y="236" width="256" height="42" rx="4" class="f5" />
+  <text x="380" y="261" text-anchor="middle" class="ftg">Month 6 · 프로덕션 안착 (Exit Criteria 통과)</text>
+
+  <!-- Subtle side annotations -->
+  <text x="24" y="68" class="s"></text>
+  <text x="380" y="290" text-anchor="middle" class="s">모델 성능보다 권한 · 신뢰 · 비용 · 종료 조건이 프로덕션 생존을 결정</text>
+</svg>

@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 326" width="100%">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; }
+      .q-tl { fill: #f9fafb; stroke: #d1d5db; stroke-width: 1; }
+      .q-tr { fill: #f3f4f6; stroke: #d1d5db; stroke-width: 1; }
+      .q-bl { fill: #ecfdf5; fill-opacity: 0.65; stroke: #059669; stroke-width: 1.4; }
+      .q-br { fill: #f9fafb; stroke: #d1d5db; stroke-width: 1; }
+      .pill { fill: #ffffff; stroke: #4b5563; stroke-width: 1.3; }
+      .pill-g { fill: #ecfdf5; stroke: #059669; stroke-width: 1.6; }
+      .axis { stroke: #374151; stroke-width: 1.6; fill: none; }
+      .h { font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", sans-serif; font-size: 13px; font-weight: 700; fill: #111827; }
+      .hg { font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", sans-serif; font-size: 11.5px; font-weight: 700; fill: #047857; }
+      .pt { font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", sans-serif; font-size: 11.5px; font-weight: 700; fill: #111827; }
+      .s { font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", sans-serif; font-size: 10px; font-weight: 500; fill: #4b5563; }
+      .ql { font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", sans-serif; font-size: 10px; font-weight: 700; fill: #6b7280; }
+    </style>
+    <marker id="ax" markerWidth="7" markerHeight="6" refX="6" refY="3" orient="auto">
+      <polygon points="0 0, 7 3, 0 6" fill="#374151" />
+    </marker>
+  </defs>
+
+  <rect width="760" height="326" class="bg" />
+  <text x="24" y="26" class="h">컴퓨팅 선택 2×2 매트릭스: 운영 부담(Toil) vs 인프라 제어권</text>
+
+  <!-- Quadrant Backgrounds -->
+  <rect x="78" y="46" width="318" height="114" class="q-tl" />
+  <rect x="396" y="46" width="332" height="114" class="q-tr" />
+  <rect x="78" y="160" width="318" height="114" class="q-bl" />
+  <rect x="396" y="160" width="332" height="114" class="q-br" />
+
+  <!-- Axes -->
+  <line x1="78" y1="274" x2="736" y2="274" class="axis" marker-end="url(#ax)" />
+  <line x1="78" y1="274" x2="78" y2="40" class="axis" marker-end="url(#ax)" />
+  <text x="404" y="295" text-anchor="middle" class="s">인프라 제어권 · 커스터마이징 요구 (낮음 → 높음)</text>
+  <text x="28" y="160" text-anchor="middle" class="s" transform="rotate(-90 28 160)">운영 부담 Toil (낮음 → 높음)</text>
+
+  <!-- Quadrant Labels -->
+  <text x="92" y="66" class="ql">과설계 주의 구간</text>
+  <text x="412" y="66" class="ql">전담 플랫폼팀 적합</text>
+  <text x="92" y="180" class="hg">소수 AI · 웹팀 기본 출발점</text>
+  <text x="412" y="180" class="ql">특수 레거시 · 리프트 앤 시프트</text>
+
+  <!-- Top-Right: Standard K8s -->
+  <rect x="444" y="84" width="234" height="54" rx="27" class="pill" />
+  <text x="561" y="108" text-anchor="middle" class="pt">GKE Standard / Self-Managed EKS</text>
+  <text x="561" y="124" text-anchor="middle" class="s">Helm · Service Mesh · 노드·GPU 직접 제어</text>
+
+  <!-- Center Transition: GKE Autopilot -->
+  <rect x="282" y="136" width="224" height="46" rx="23" class="pill" />
+  <text x="394" y="157" text-anchor="middle" class="pt">GKE Autopilot (Pod 단위 관리)</text>
+  <text x="394" y="172" text-anchor="middle" class="s">K8s API 유지 · 노드 관리 위임</text>
+
+  <!-- Bottom-Left: Serverless Containers -->
+  <rect x="92" y="198" width="286" height="56" rx="28" class="pill-g" />
+  <text x="235" y="222" text-anchor="middle" class="pt">Cloud Run · Jobs / AWS Fargate · Lambda</text>
+  <text x="235" y="239" text-anchor="middle" class="s">Scale-to-zero · 요청당 과금 · 무관리</text>
+
+  <!-- Bottom-Right: IaaS VMs -->
+  <rect x="454" y="198" width="222" height="56" rx="28" class="pill" />
+  <text x="565" y="222" text-anchor="middle" class="pt">Compute Engine / Amazon EC2</text>
+  <text x="565" y="239" text-anchor="middle" class="s">레거시 OS · 라이선스 · 커스텀 커널</text>
+
+  <!-- Footer -->
+  <text x="380" y="316" text-anchor="middle" class="s">공통 이미지 저장소(Artifact Registry / ECR)에 Docker 이미지를 두면 필요할 때만 오른쪽으로 확장 가능</text>
+</svg>

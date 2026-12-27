@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 286" width="100%">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; }
+      .panel { fill: #f9fafb; stroke: #d1d5db; stroke-width: 1.2; }
+      .bar-bg { fill: #e5e7eb; }
+      .bar-r { fill: #dc2626; fill-opacity: 0.85; }
+      .bar-g { fill: #059669; fill-opacity: 0.88; }
+      .bar-s { fill: #6b7280; }
+      .h { font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", sans-serif; font-size: 13px; font-weight: 700; fill: #111827; }
+      .hg { font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", sans-serif; font-size: 13px; font-weight: 700; fill: #047857; }
+      .hr { font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", sans-serif; font-size: 13px; font-weight: 700; fill: #b91c1c; }
+      .s { font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", sans-serif; font-size: 11px; font-weight: 500; fill: #4b5563; }
+      .lbl { font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", sans-serif; font-size: 11px; font-weight: 700; fill: #374151; }
+    </style>
+  </defs>
+
+  <rect width="760" height="286" class="bg" />
+
+  <text x="24" y="28" class="h">데이터 중력(Data Gravity): 100TB 규모 전환 전략별 상대 부담 비교</text>
+
+  <!-- Panel 1: Big-bang Full Migration -->
+  <rect x="24" y="44" width="712" height="100" rx="4" class="panel" />
+  <text x="44" y="68" class="hr">전략 A · 빅뱅 전면 이관 (기존 AWS OLTP/EKS/S3 동시 철수)</text>
+
+  <text x="44" y="96" class="lbl">반출료(Egress)</text>
+  <rect x="166" y="83" width="380" height="16" rx="3" class="bar-bg" />
+  <rect x="166" y="83" width="348" height="16" rx="3" class="bar-r" />
+  <text x="558" y="96" class="s">높음 (대량 전량 복제)</text>
+
+  <text x="44" y="124" class="lbl">전환·장애 리스크</text>
+  <rect x="166" y="111" width="380" height="16" rx="3" class="bar-bg" />
+  <rect x="166" y="111" width="326" height="16" rx="3" class="bar-s" />
+  <text x="558" y="124" class="s">높음 (재작성 · 다운타임)</text>
+
+  <!-- Panel 2: Selective Attachment -->
+  <rect x="24" y="160" width="712" height="106" rx="4" class="panel" />
+  <text x="44" y="184" class="hg">전략 B · 선택적 연결 (기존 AWS 유지 + 전용선으로 분석·AI만 연결)</text>
+
+  <text x="44" y="212" class="lbl">반출료(Egress)</text>
+  <rect x="166" y="199" width="380" height="16" rx="3" class="bar-bg" />
+  <rect x="166" y="199" width="110" height="16" rx="3" class="bar-g" />
+  <text x="558" y="212" class="s">낮음 (블록 캐싱 · 필요분만)</text>
+
+  <text x="44" y="240" class="lbl">전환·장애 리스크</text>
+  <rect x="166" y="227" width="380" height="16" rx="3" class="bar-bg" />
+  <rect x="166" y="227" width="90" height="16" rx="3" class="bar-g" />
+  <text x="558" y="240" class="s">낮음 (가역적 · EKS 유지)</text>
+
+  <text x="380" y="278" text-anchor="middle" class="s">※ 개념적 상대 비교: Cross-Cloud Interconnect · BigQuery 캐싱 · GKE Attached Clusters 적용 기준</text>
+</svg>

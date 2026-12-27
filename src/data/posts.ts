@@ -2,6 +2,51 @@
 // src/pages/posts/<slug>.md (한국어)와 src/pages/en/posts/<slug>.md (영어)를 만듭니다.
 export const posts = [
   {
+    slug: '16-why-enterprise-ai-dies-after-demo',
+    category: 'Architecture',
+    date: '2026.12.27',
+    ko: {
+      title: 'LLM API를 붙였는데, 왜 현업 팀은 일주일 만에 안 쓰기 시작할까?',
+      summary:
+        'Google Zanzibar 논문과 Anthropic 에이전트 가이드로 풀어본 사내 권한(ACL)·Build vs Buy 선택, 그리고 PoC를 끝내는 세 가지 축',
+    },
+    en: {
+      title: 'We Wired Up an LLM API—So Why Did Everyone Stop Using It After a Week?',
+      summary:
+        'From Google Zanzibar and Anthropic agent guidance to ACLs, Build vs. Buy scorecards, and three axes that move PoCs to production',
+    },
+  },
+  {
+    slug: '15-code-firewall-or-iam-cloud-toil-and-triage',
+    category: 'Architecture',
+    date: '2026.12.27',
+    ko: {
+      title: '에러가 났을 때, 내 코드 탓인지 방화벽 탓인지 IAM 탓인지 모르는 이유',
+      summary:
+        "Google SRE의 Toil 개념과 AWS Builders' Library로 풀어본 서버리스 컴퓨팅 선택 기준, 배치·실시간 분리, 그리고 60초 장애 격리",
+    },
+    en: {
+      title: "When Production Breaks, Why Can't You Tell If It's Your Code, the Firewall, or IAM?",
+      summary:
+        "Applying Google SRE's Toil concept and AWS Builders' Library to serverless compute choices, batch vs. real-time ML, and 60-second triage",
+    },
+  },
+  {
+    slug: '14-cloud-egress-and-serverless-dw',
+    category: 'Architecture',
+    date: '2026.12.27',
+    ko: {
+      title: '클라우드에 넣을 땐 공짜인데, 100TB를 꺼내려다 청구서를 보고 멈춘 이유',
+      summary:
+        'Cloudflare의 Egress 폭로와 Google Dremel 논문에서 시작해, 대기업이 전면 이관 대신 멀티클라우드 분석·FinOps를 택하는 구조',
+    },
+    en: {
+      title: 'Free to Upload, Painful to Leave: How Cloud Egress Shapes Enterprise Multicloud',
+      summary:
+        "From Cloudflare's egress critique and Google's Dremel paper to selective multicloud analytics and serverless DW FinOps guardrails",
+    },
+  },
+  {
     slug: '13-why-cloud-data-leaks-past-iam',
     category: 'Architecture',
     date: '2026.12.27',
