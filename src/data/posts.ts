@@ -2,63 +2,18 @@
 // src/pages/posts/<slug>.md (한국어)와 src/pages/en/posts/<slug>.md (영어)를 만듭니다.
 export const posts = [
   {
-    slug: '16-why-enterprise-rag-pocs-stall',
+    slug: '13-why-cloud-data-leaks-past-iam',
     category: 'Architecture',
     date: '2026.12.27',
     ko: {
-      title: '데모는 완벽했던 사내 RAG, 왜 PoC에서 멈추고 프로덕션에 못 갈까?',
+      title: 'IAM 권한을 다 잠갔는데, 왜 클라우드 데이터는 밖으로 새어 나갈까?',
       summary:
-        'Vertex AI Search·RAG Engine·커스텀 에이전트 3단 선택 기준, 문서 ACL·Grounding, 그리고 프로덕션으로 가는 PoC 종료 조건',
+        '2019년 Capital One 유출 사건에서 시작해 Netflix·AWS·Google BeyondCorp·Spotify가 다시 그린 데이터 경계(Data Perimeter)와 조직 책임 분리',
     },
     en: {
-      title: 'The Demo Looked Perfect—So Why Do Enterprise RAG PoCs Stall Before Production?',
+      title: 'We Locked Down IAM—So Why Can Cloud Data Still Walk Out the Door?',
       summary:
-        'A 3-tier guide to Vertex AI Search, RAG Engine, and custom agents, ACL/grounding guardrails, and PoC exit criteria that ship',
-    },
-  },
-  {
-    slug: '15-docker-compose-to-cloud-run-or-gke',
-    category: 'Architecture',
-    date: '2026.12.27',
-    ko: {
-      title: 'Docker Compose 다음이 무조건 Kubernetes여야 할까?',
-      summary:
-        'Cloud Run vs GKE vs Compute Engine 선택 기준, 드론·설비 ML 파이프라인 재설계, 그리고 502/504 계층별 트러블슈팅',
-    },
-    en: {
-      title: 'Does the Step After Docker Compose Really Have to Be Kubernetes?',
-      summary:
-        'Choosing Cloud Run vs. GKE vs. Compute Engine, redesigning drone/plant ML pipelines, and debugging 502/504 layer by layer',
-    },
-  },
-  {
-    slug: '14-why-aws-enterprises-add-bigquery-gcp',
-    category: 'Architecture',
-    date: '2026.12.27',
-    ko: {
-      title: 'AWS를 이미 다 쓰고 있는 대기업은 왜 굳이 빅쿼리와 GCP를 붙일까?',
-      summary:
-        '전면 이관 대신 Cross-Cloud Interconnect·BigQuery·GKE Attached Clusters로 푸는 실용적 멀티클라우드 전략과 FinOps',
-    },
-    en: {
-      title: 'Why Do AWS-First Enterprises Wire BigQuery and GCP Into Their Stack?',
-      summary:
-        'Pragmatic multicloud with Cross-Cloud Interconnect, BigQuery FinOps, and GKE Attached Clusters instead of big-bang migrations',
-    },
-  },
-  {
-    slug: '13-iam-is-not-enough-vpc-sc-shared-vpc',
-    category: 'Architecture',
-    date: '2026.12.27',
-    ko: {
-      title: 'IAM 권한을 다 잠갔는데, 왜 사내 기밀 데이터는 밖으로 새어 나갈까?',
-      summary:
-        '방화벽·IAM·VPC Service Controls 4계층 방어, Dry Run 롤아웃, 그리고 Global VPC·Shared VPC로 푸는 엔터프라이즈 클라우드 보안 경계',
-    },
-    en: {
-      title: 'We Locked Down Every IAM Role—So Why Can Data Still Leak Out?',
-      summary:
-        'Four-layer defense in depth (Firewall, IAM, VPC Service Controls Dry Run) and Shared VPC landing zones for enterprise workloads',
+        'From the 2019 Capital One breach to how Netflix, AWS, Google BeyondCorp, and Spotify redefined cloud data perimeters and security ownership',
     },
   },
   {

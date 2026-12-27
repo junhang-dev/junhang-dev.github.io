@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 318" width="100%">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; }
+      .box { fill: #f3f4f6; stroke: #4b5563; stroke-width: 1.4; }
+      .box-w { fill: #ffffff; stroke: #6b7280; stroke-width: 1.2; }
+      .box-d { fill: #e5e7eb; stroke: #374151; stroke-width: 1.4; }
+      .box-g { fill: #ecfdf5; stroke: #059669; stroke-width: 1.5; }
+      .perim { fill: #ecfdf5; fill-opacity: 0.4; stroke: #059669; stroke-width: 1.7; stroke-dasharray: 6 4; }
+      .conn { stroke: #374151; stroke-width: 1.5; fill: none; }
+      .h { font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", sans-serif; font-size: 12px; font-weight: 700; fill: #111827; }
+      .hg { font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", sans-serif; font-size: 11px; font-weight: 700; fill: #047857; }
+      .s { font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", sans-serif; font-size: 10px; font-weight: 500; fill: #4b5563; }
+      .lbl { font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", sans-serif; font-size: 9.5px; font-weight: 600; fill: #374151; }
+    </style>
+    <marker id="al" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#374151" />
+    </marker>
+  </defs>
+
+  <rect width="760" height="318" class="bg" />
+
+  <!-- Left Column: Corporate IdP & On-Prem -->
+  <rect x="14" y="18" width="140" height="62" rx="3" class="box-d" />
+  <text x="84" y="45" text-anchor="middle" class="h">Corporate IdP</text>
+  <text x="84" y="63" text-anchor="middle" class="s">AD / Entra ID SSO</text>
+
+  <rect x="14" y="144" width="140" height="72" rx="3" class="box-d" />
+  <text x="84" y="175" text-anchor="middle" class="h">On-Prem / Plant</text>
+  <text x="84" y="194" text-anchor="middle" class="s">Private / Isolated Net</text>
+
+  <!-- Top Governance Banner -->
+  <rect x="224" y="18" width="522" height="36" rx="3" class="box-d" />
+  <text x="485" y="40" text-anchor="middle" class="h">Central Identity &amp; Governance (SSO · Org Policies · Group IAM)</text>
+
+  <line x1="154" y1="36" x2="220" y2="36" class="conn" marker-end="url(#al)" />
+  <text x="187" y="29" text-anchor="middle" class="lbl">SAML/OIDC</text>
+
+  <line x1="154" y1="180" x2="220" y2="180" class="conn" marker-end="url(#al)" />
+  <text x="187" y="172" text-anchor="middle" class="lbl">Dedicated /</text>
+  <text x="187" y="194" text-anchor="middle" class="lbl">HA VPN</text>
+
+  <!-- Center: Central Security & Network Hub -->
+  <rect x="224" y="70" width="210" height="190" rx="3" class="box" />
+  <text x="329" y="93" text-anchor="middle" class="h">Central Security &amp; Net</text>
+  <text x="329" y="109" text-anchor="middle" class="s">Shared Hub · Audit Control</text>
+
+  <rect x="238" y="120" width="182" height="38" rx="2" class="box-w" />
+  <text x="329" y="143" text-anchor="middle" class="s">Hub / Global Network</text>
+
+  <rect x="238" y="164" width="182" height="36" rx="2" class="box-w" />
+  <text x="329" y="186" text-anchor="middle" class="s">Firewall · Routes · NAT</text>
+
+  <rect x="238" y="206" width="182" height="40" rx="2" class="box-d" />
+  <text x="329" y="224" text-anchor="middle" class="lbl">AWS Transit Gateway /</text>
+  <text x="329" y="238" text-anchor="middle" class="lbl">GCP Shared VPC Host</text>
+
+  <!-- Right: Service Teams inside Data Perimeter -->
+  <rect x="498" y="70" width="248" height="190" rx="4" class="perim" />
+  <text x="622" y="90" text-anchor="middle" class="hg">Data Perimeter (Dry Run → Enforced)</text>
+
+  <rect x="514" y="102" width="216" height="62" rx="3" class="box-g" />
+  <text x="622" y="128" text-anchor="middle" class="h">AI / RAG Team</text>
+  <text x="622" y="147" text-anchor="middle" class="s">Isolated Deploy · Billing · Quota</text>
+
+  <rect x="514" y="172" width="216" height="62" rx="3" class="box-g" />
+  <text x="622" y="198" text-anchor="middle" class="h">Data / ML Team</text>
+  <text x="622" y="217" text-anchor="middle" class="s">Isolated Deploy · Billing · Quota</text>
+
+  <text x="622" y="251" text-anchor="middle" class="s">AWS Multi-Account / GCP Service Projects</text>
+
+  <!-- Arrows Center -> Right -->
+  <line x1="434" y1="154" x2="510" y2="133" class="conn" marker-end="url(#al)" />
+  <line x1="434" y1="184" x2="510" y2="203" class="conn" marker-end="url(#al)" />
+  <text x="466" y="168" text-anchor="middle" class="lbl">Delegated</text>
+  <text x="466" y="180" text-anchor="middle" class="lbl">Subnets</text>
+
+  <!-- Bottom Shared Evidence Bar -->
+  <rect x="224" y="274" width="522" height="30" rx="3" class="box-d" />
+  <text x="485" y="293" text-anchor="middle" class="s">Shared Evidence: CloudTrail / Cloud Audit Logs · Dry Run Violation Reports</text>
+</svg>
