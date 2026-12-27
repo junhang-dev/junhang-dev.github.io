@@ -2,6 +2,51 @@
 // src/pages/posts/<slug>.md (한국어)와 src/pages/en/posts/<slug>.md (영어)를 만듭니다.
 export const posts = [
   {
+    slug: '16-why-enterprise-rag-pocs-stall',
+    category: 'Architecture',
+    date: '2026.12.27',
+    ko: {
+      title: '데모는 완벽했던 사내 RAG, 왜 PoC에서 멈추고 프로덕션에 못 갈까?',
+      summary:
+        'Vertex AI Search·RAG Engine·커스텀 에이전트 3단 선택 기준, 문서 ACL·Grounding, 그리고 프로덕션으로 가는 PoC 종료 조건',
+    },
+    en: {
+      title: 'The Demo Looked Perfect—So Why Do Enterprise RAG PoCs Stall Before Production?',
+      summary:
+        'A 3-tier guide to Vertex AI Search, RAG Engine, and custom agents, ACL/grounding guardrails, and PoC exit criteria that ship',
+    },
+  },
+  {
+    slug: '15-docker-compose-to-cloud-run-or-gke',
+    category: 'Architecture',
+    date: '2026.12.27',
+    ko: {
+      title: 'Docker Compose 다음이 무조건 Kubernetes여야 할까?',
+      summary:
+        'Cloud Run vs GKE vs Compute Engine 선택 기준, 드론·설비 ML 파이프라인 재설계, 그리고 502/504 계층별 트러블슈팅',
+    },
+    en: {
+      title: 'Does the Step After Docker Compose Really Have to Be Kubernetes?',
+      summary:
+        'Choosing Cloud Run vs. GKE vs. Compute Engine, redesigning drone/plant ML pipelines, and debugging 502/504 layer by layer',
+    },
+  },
+  {
+    slug: '14-why-aws-enterprises-add-bigquery-gcp',
+    category: 'Architecture',
+    date: '2026.12.27',
+    ko: {
+      title: 'AWS를 이미 다 쓰고 있는 대기업은 왜 굳이 빅쿼리와 GCP를 붙일까?',
+      summary:
+        '전면 이관 대신 Cross-Cloud Interconnect·BigQuery·GKE Attached Clusters로 푸는 실용적 멀티클라우드 전략과 FinOps',
+    },
+    en: {
+      title: 'Why Do AWS-First Enterprises Wire BigQuery and GCP Into Their Stack?',
+      summary:
+        'Pragmatic multicloud with Cross-Cloud Interconnect, BigQuery FinOps, and GKE Attached Clusters instead of big-bang migrations',
+    },
+  },
+  {
     slug: '13-iam-is-not-enough-vpc-sc-shared-vpc',
     category: 'Architecture',
     date: '2026.12.27',

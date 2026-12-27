@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 310" width="100%">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; }
+      .box { fill: #f3f4f6; stroke: #4b5563; stroke-width: 1.4; }
+      .box-w { fill: #ffffff; stroke: #6b7280; stroke-width: 1.2; }
+      .box-d { fill: #e5e7eb; stroke: #374151; stroke-width: 1.4; }
+      .box-g { fill: #ecfdf5; stroke: #059669; stroke-width: 1.5; }
+      .perim { fill: #ecfdf5; fill-opacity: 0.42; stroke: #059669; stroke-width: 1.8; stroke-dasharray: 6 4; }
+      .conn { stroke: #374151; stroke-width: 1.5; fill: none; }
+      .conn-dash { stroke: #6b7280; stroke-width: 1.2; stroke-dasharray: 4 3; fill: none; }
+      .h { font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", sans-serif; font-size: 11.5px; font-weight: 700; fill: #111827; }
+      .hg { font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", sans-serif; font-size: 11.5px; font-weight: 700; fill: #047857; }
+      .s { font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", sans-serif; font-size: 10px; font-weight: 500; fill: #4b5563; }
+    </style>
+    <marker id="al" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto">
+      <polygon points="0 0, 7 2.5, 0 5" fill="#374151" />
+    </marker>
+    <marker id="ald" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto">
+      <polygon points="0 0, 7 2.5, 0 5" fill="#6b7280" />
+    </marker>
+  </defs>
+
+  <rect width="760" height="310" class="bg" />
+
+  <!-- Left: User / SSO -->
+  <rect x="14" y="96" width="94" height="68" rx="3" class="box-d" />
+  <text x="61" y="126" text-anchor="middle" class="h">End User</text>
+  <text x="61" y="144" text-anchor="middle" class="s">Corp SSO</text>
+
+  <line x1="108" y1="130" x2="124" y2="130" class="conn" marker-end="url(#al)" />
+
+  <!-- Edge -->
+  <rect x="128" y="96" width="104" height="68" rx="3" class="box" />
+  <text x="180" y="123" text-anchor="middle" class="h">Cloud Armor</text>
+  <text x="180" y="141" text-anchor="middle" class="s">or Cloud IAP</text>
+
+  <line x1="232" y1="130" x2="250" y2="130" class="conn" marker-end="url(#al)" />
+
+  <!-- VPC-SC Perimeter -->
+  <rect x="254" y="24" width="492" height="202" rx="4" class="perim" />
+  <text x="500" y="45" text-anchor="middle" class="hg">VPC Service Controls Perimeter (Dry Run → Enforced)</text>
+
+  <!-- Cloud Run Agent -->
+  <rect x="270" y="88" width="136" height="84" rx="3" class="box-w" />
+  <text x="338" y="114" text-anchor="middle" class="h">Cloud Run</text>
+  <text x="338" y="132" text-anchor="middle" class="s">FastAPI / Agent</text>
+  <text x="338" y="148" text-anchor="middle" class="s">Missing-spec prompts</text>
+  <text x="338" y="162" text-anchor="middle" class="s">ACL token pass-thru</text>
+
+  <line x1="406" y1="130" x2="424" y2="130" class="conn" marker-end="url(#al)" />
+
+  <!-- Vertex AI RAG -->
+  <rect x="428" y="72" width="144" height="116" rx="3" class="box-g" />
+  <text x="500" y="98" text-anchor="middle" class="hg">Vertex AI</text>
+  <text x="500" y="116" text-anchor="middle" class="s">RAG Engine / Search</text>
+  <text x="500" y="133" text-anchor="middle" class="s">+ Ranking API</text>
+  <text x="500" y="150" text-anchor="middle" class="s">+ Gemini (No-Training)</text>
+  <text x="500" y="170" text-anchor="middle" class="s">Top-5 source citations</text>
+
+  <!-- Connections to Data Stores -->
+  <line x1="572" y1="108" x2="594" y2="96" class="conn" marker-end="url(#al)" />
+  <line x1="572" y1="152" x2="594" y2="164" class="conn" marker-end="url(#al)" />
+
+  <!-- GCS -->
+  <rect x="598" y="62" width="132" height="62" rx="3" class="box-g" />
+  <text x="664" y="88" text-anchor="middle" class="h">Cloud Storage</text>
+  <text x="664" y="106" text-anchor="middle" class="s">Docs · CMEK · ACL</text>
+
+  <!-- BigQuery -->
+  <rect x="598" y="136" width="132" height="62" rx="3" class="box-g" />
+  <text x="664" y="162" text-anchor="middle" class="h">BigQuery</text>
+  <text x="664" y="180" text-anchor="middle" class="s">Specs · History SQL</text>
+
+  <!-- Audit / Eval connectors -->
+  <line x1="338" y1="172" x2="338" y2="246" class="conn-dash" marker-end="url(#ald)" />
+  <line x1="500" y1="188" x2="500" y2="246" class="conn-dash" marker-end="url(#ald)" />
+  <line x1="664" y1="198" x2="664" y2="246" class="conn-dash" marker-end="url(#ald)" />
+
+  <!-- Bottom Observability & Eval Bar -->
+  <rect x="254" y="250" width="492" height="42" rx="3" class="box-d" />
+  <text x="500" y="275" text-anchor="middle" class="h">Cloud Logging · Audit Logs · Grounding &amp; Regression Evals (Unit Cost)</text>
+</svg>
