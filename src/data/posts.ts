@@ -2,6 +2,21 @@
 // src/pages/posts/<slug>.md (한국어)와 src/pages/en/posts/<slug>.md (영어)를 만듭니다.
 export const posts = [
   {
+    slug: '13-iam-is-not-enough-vpc-sc-shared-vpc',
+    category: 'Architecture',
+    date: '2026.12.27',
+    ko: {
+      title: 'IAM 권한을 다 잠갔는데, 왜 사내 기밀 데이터는 밖으로 새어 나갈까?',
+      summary:
+        '방화벽·IAM·VPC Service Controls 4계층 방어, Dry Run 롤아웃, 그리고 Global VPC·Shared VPC로 푸는 엔터프라이즈 클라우드 보안 경계',
+    },
+    en: {
+      title: 'We Locked Down Every IAM Role—So Why Can Data Still Leak Out?',
+      summary:
+        'Four-layer defense in depth (Firewall, IAM, VPC Service Controls Dry Run) and Shared VPC landing zones for enterprise workloads',
+    },
+  },
+  {
     slug: '12-scaling-era-control-chain-and-declaude',
     category: 'Essay',
     date: '2026.12.21',

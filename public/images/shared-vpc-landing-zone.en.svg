@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" width="100%">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; }
+      .box { fill: #f3f4f6; stroke: #4b5563; stroke-width: 1.4; }
+      .box-w { fill: #ffffff; stroke: #6b7280; stroke-width: 1.2; }
+      .box-d { fill: #e5e7eb; stroke: #374151; stroke-width: 1.4; }
+      .box-g { fill: #ecfdf5; stroke: #059669; stroke-width: 1.4; }
+      .perim { fill: #ecfdf5; fill-opacity: 0.42; stroke: #059669; stroke-width: 1.8; stroke-dasharray: 6 4; }
+      .conn { stroke: #374151; stroke-width: 1.5; fill: none; }
+      .h { font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", sans-serif; font-size: 12px; font-weight: 700; fill: #111827; }
+      .hg { font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", sans-serif; font-size: 11.5px; font-weight: 700; fill: #047857; }
+      .s { font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", sans-serif; font-size: 10.5px; font-weight: 500; fill: #4b5563; }
+      .lbl { font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", sans-serif; font-size: 9.5px; font-weight: 600; fill: #374151; }
+    </style>
+    <marker id="al" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#374151" />
+    </marker>
+  </defs>
+
+  <rect width="760" height="330" class="bg" />
+
+  <!-- Left Column: On-Prem / IdP -->
+  <rect x="14" y="16" width="132" height="62" rx="3" class="box-d" />
+  <text x="80" y="42" text-anchor="middle" class="h">Corporate IdP</text>
+  <text x="80" y="61" text-anchor="middle" class="s">AD / Entra ID</text>
+
+  <rect x="14" y="150" width="132" height="72" rx="3" class="box-d" />
+  <text x="80" y="181" text-anchor="middle" class="h">On-Prem / Plant</text>
+  <text x="80" y="200" text-anchor="middle" class="s">Private Net · Legacy DB</text>
+
+  <!-- Org / SSO Header -->
+  <rect x="224" y="16" width="522" height="36" rx="3" class="box-d" />
+  <text x="485" y="38" text-anchor="middle" class="h">Organization · Cloud Identity (SSO) · Org Policies</text>
+
+  <!-- Arrow IdP -> Cloud Identity -->
+  <line x1="146" y1="34" x2="220" y2="34" class="conn" marker-end="url(#al)" />
+  <text x="183" y="27" text-anchor="middle" class="lbl">SAML/OIDC</text>
+
+  <!-- Arrow On-Prem -> Host Project Global VPC -->
+  <line x1="146" y1="186" x2="220" y2="186" class="conn" marker-end="url(#al)" />
+  <text x="183" y="177" text-anchor="middle" class="lbl">Interconnect</text>
+  <text x="183" y="201" text-anchor="middle" class="lbl">or HA VPN</text>
+
+  <!-- Center: Host Project -->
+  <rect x="224" y="66" width="212" height="206" rx="3" class="box" />
+  <text x="330" y="88" text-anchor="middle" class="h">Host Project</text>
+  <text x="330" y="104" text-anchor="middle" class="s">Central Network &amp; Security</text>
+
+  <rect x="238" y="114" width="184" height="144" rx="3" class="box-w" />
+  <text x="330" y="133" text-anchor="middle" class="h">Global VPC</text>
+
+  <rect x="250" y="143" width="160" height="32" rx="2" class="box" />
+  <text x="330" y="163" text-anchor="middle" class="s">Subnet · asia-northeast3</text>
+
+  <rect x="250" y="181" width="160" height="32" rx="2" class="box" />
+  <text x="330" y="201" text-anchor="middle" class="s">Subnet · us-central1</text>
+
+  <rect x="250" y="219" width="160" height="29" rx="2" class="box" />
+  <text x="330" y="238" text-anchor="middle" class="s">Firewall · Routes · NAT</text>
+
+  <!-- Right: VPC-SC Perimeter wrapping Service Projects -->
+  <rect x="502" y="66" width="244" height="206" rx="4" class="perim" />
+  <text x="624" y="86" text-anchor="middle" class="hg">VPC-SC Service Perimeter</text>
+
+  <rect x="516" y="96" width="216" height="76" rx="3" class="box-g" />
+  <text x="624" y="118" text-anchor="middle" class="h">Service Project A (AI / RAG)</text>
+  <text x="624" y="137" text-anchor="middle" class="s">Cloud Run · Vertex AI</text>
+  <text x="624" y="155" text-anchor="middle" class="s">Isolated Billing · IAM · Quota</text>
+
+  <rect x="516" y="184" width="216" height="76" rx="3" class="box-g" />
+  <text x="624" y="206" text-anchor="middle" class="h">Service Project B (Data)</text>
+  <text x="624" y="225" text-anchor="middle" class="s">BigQuery · Cloud Storage</text>
+  <text x="624" y="243" text-anchor="middle" class="s">Isolated Billing · IAM · Quota</text>
+
+  <!-- Arrows Host -> Service Projects -->
+  <line x1="436" y1="159" x2="512" y2="134" class="conn" marker-end="url(#al)" />
+  <line x1="436" y1="197" x2="512" y2="222" class="conn" marker-end="url(#al)" />
+  <text x="469" y="177" text-anchor="middle" class="lbl">compute.</text>
+  <text x="469" y="188" text-anchor="middle" class="lbl">networkUser</text>
+
+  <!-- Bottom Governance Bar -->
+  <rect x="224" y="286" width="522" height="30" rx="3" class="box-d" />
+  <text x="485" y="305" text-anchor="middle" class="s">Centralized Cloud Audit Logs · Inherited Least-Privilege IAM &amp; Per-Project Billing</text>
+</svg>
