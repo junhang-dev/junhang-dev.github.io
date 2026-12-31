@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" width="100%">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; }
+      .panel { fill: #f9fafb; stroke: #d1d5db; stroke-width: 1.2; stroke-dasharray: 5 3; }
+      .box { fill: #f3f4f6; stroke: #4b5563; stroke-width: 1.3; }
+      .box-b { fill: #eff6ff; stroke: #2563eb; stroke-width: 1.4; }
+      .box-r { fill: #fef2f2; stroke: #dc2626; stroke-width: 1.3; stroke-dasharray: 4 2; }
+      .box-g { fill: #ecfdf5; stroke: #059669; stroke-width: 1.4; }
+      .tx-box { fill: #eff6ff; stroke: #2563eb; stroke-width: 1.4; stroke-dasharray: 5 3; }
+      .conn { stroke: #374151; stroke-width: 1.4; fill: none; }
+      .conn-b { stroke: #2563eb; stroke-width: 1.4; fill: none; }
+      .conn-r { stroke: #dc2626; stroke-width: 1.3; fill: none; stroke-dasharray: 4 2; }
+      .title { font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", sans-serif; font-size: 13px; font-weight: 700; fill: #111827; }
+      .h { font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", sans-serif; font-size: 11.5px; font-weight: 700; fill: #111827; }
+      .hb { font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", sans-serif; font-size: 11.5px; font-weight: 700; fill: #1d4ed8; }
+      .hr { font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", sans-serif; font-size: 10.5px; font-weight: 700; fill: #b91c1c; }
+      .s { font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", sans-serif; font-size: 9.5px; font-weight: 500; fill: #4b5563; }
+      .sb { font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", sans-serif; font-size: 9.5px; font-weight: 600; fill: #1d4ed8; }
+      .sr { font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", sans-serif; font-size: 9.5px; font-weight: 500; fill: #991b1b; }
+    </style>
+    <marker id="arr" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto">
+      <polygon points="0 0, 7 2.5, 0 5" fill="#374151" />
+    </marker>
+    <marker id="arr-b" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto">
+      <polygon points="0 0, 7 2.5, 0 5" fill="#2563eb" />
+    </marker>
+    <marker id="arr-r" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto">
+      <polygon points="0 0, 7 2.5, 0 5" fill="#dc2626" />
+    </marker>
+  </defs>
+
+  <rect width="760" height="400" class="bg" />
+
+  <!-- Title & Legend -->
+  <text x="18" y="26" class="title">Transactional Outbox 확장 구조와 3가지 장애 경계</text>
+  <rect x="424" y="15" width="12" height="12" rx="2" class="box" />
+  <text x="441" y="25" class="s">현재 구현 범위</text>
+  <rect x="518" y="15" width="12" height="12" rx="2" class="box-b" />
+  <text x="535" y="25" class="s">확장 제안</text>
+  <rect x="594" y="15" width="12" height="12" rx="2" class="box-r" />
+  <text x="611" y="25" class="s">장애·불일치 확인 지점</text>
+
+  <line x1="18" y1="38" x2="742" y2="38" stroke="#e5e7eb" stroke-width="1" />
+
+  <!-- Field user -->
+  <rect x="18" y="140" width="76" height="54" rx="5" class="box" />
+  <text x="56" y="164" text-anchor="middle" class="h">현장 직원</text>
+  <text x="56" y="180" text-anchor="middle" class="s">사진 업로드</text>
+
+  <line x1="94" y1="167" x2="112" y2="167" class="conn" marker-end="url(#arr)" />
+
+  <!-- Upload API -->
+  <rect x="115" y="140" width="90" height="54" rx="5" class="box" />
+  <text x="160" y="164" text-anchor="middle" class="h">업로드 API</text>
+  <text x="160" y="180" text-anchor="middle" class="s">Express</text>
+
+  <!-- API -> Object Storage -->
+  <path d="M 205 154 L 222 154 L 222 86 L 238 86" class="conn" marker-end="url(#arr)" />
+  <rect x="241" y="60" width="174" height="52" rx="5" class="box" />
+  <text x="328" y="83" text-anchor="middle" class="h">원본 저장소</text>
+  <text x="328" y="99" text-anchor="middle" class="s">MinIO (현재) / GCS (제안)</text>
+
+  <!-- API -> MySQL TX -->
+  <path d="M 205 180 L 222 180 L 222 224 L 238 224" class="conn" marker-end="url(#arr)" />
+  <rect x="241" y="156" width="174" height="122" rx="6" class="tx-box" />
+  <text x="328" y="175" text-anchor="middle" class="hb">MySQL · 단일 트랜잭션</text>
+
+  <rect x="253" y="186" width="150" height="36" rx="4" class="box" />
+  <text x="328" y="203" text-anchor="middle" class="h">검사 기록 (pending)</text>
+  <text x="328" y="216" text-anchor="middle" class="s">업로드 완료 상태 함께 저장</text>
+
+  <rect x="253" y="230" width="150" height="36" rx="4" class="box-b" />
+  <text x="328" y="247" text-anchor="middle" class="hb">Outbox 이벤트 기록</text>
+  <text x="328" y="260" text-anchor="middle" class="sb">발행 예정 작업 (미발행)</text>
+
+  <!-- Seam 1: Object storage <-> MySQL -->
+  <line x1="328" y1="115" x2="328" y2="152" class="conn-r" marker-end="url(#arr-r)" marker-start="url(#arr-r)" />
+  <rect x="336" y="122" width="100" height="22" rx="3" class="box-r" />
+  <text x="386" y="136" text-anchor="middle" class="hr">① 저장↔DB 대조</text>
+
+  <!-- Outbox -> Publisher -->
+  <line x1="415" y1="248" x2="443" y2="248" class="conn-b" marker-end="url(#arr-b)" />
+  <text x="429" y="238" text-anchor="middle" class="hr">②</text>
+
+  <rect x="446" y="221" width="76" height="54" rx="5" class="box-b" />
+  <text x="484" y="245" text-anchor="middle" class="hb">발행기</text>
+  <text x="484" y="261" text-anchor="middle" class="sb">Relay/Poller</text>
+
+  <!-- Publisher -> Pub/Sub -->
+  <path d="M 522 248 L 538 248 L 538 184 L 551 184" class="conn-b" marker-end="url(#arr-b)" />
+  <text x="537" y="220" text-anchor="middle" class="hr">③</text>
+
+  <rect x="554" y="152" width="76" height="64" rx="5" class="box-b" />
+  <text x="592" y="180" text-anchor="middle" class="hb">Pub/Sub</text>
+  <text x="592" y="196" text-anchor="middle" class="sb">토픽·구독</text>
+
+  <!-- Pub/Sub -> 3 Consumers -->
+  <path d="M 630 170 L 644 170 L 644 126 L 656 126" class="conn-b" marker-end="url(#arr-b)" />
+  <line x1="630" y1="184" x2="656" y2="184" class="conn-b" marker-end="url(#arr-b)" />
+  <path d="M 630 198 L 644 198 L 644 242 L 656 242" class="conn-b" marker-end="url(#arr-b)" />
+
+  <rect x="659" y="102" width="84" height="48" rx="5" class="box" />
+  <text x="701" y="123" text-anchor="middle" class="h">AI 판독</text>
+  <text x="701" y="138" text-anchor="middle" class="s">Python 모델</text>
+
+  <rect x="659" y="160" width="84" height="48" rx="5" class="box-b" />
+  <text x="701" y="181" text-anchor="middle" class="hb">알림</text>
+  <text x="701" y="196" text-anchor="middle" class="sb">독립 구독</text>
+
+  <rect x="659" y="218" width="84" height="48" rx="5" class="box-b" />
+  <text x="701" y="239" text-anchor="middle" class="hb">썸네일</text>
+  <text x="701" y="254" text-anchor="middle" class="sb">독립 구독</text>
+
+  <!-- Note about single vs multi consumer -->
+  <rect x="446" y="76" width="184" height="44" rx="4" class="panel" />
+  <text x="538" y="95" text-anchor="middle" class="s">소비자가 AI 한 곳뿐이라면</text>
+  <text x="538" y="110" text-anchor="middle" class="s">DB 작업 목록 폴링만으로 시작 가능</text>
+
+  <!-- Bottom 3 Failure Seam Cards -->
+  <rect x="18" y="304" width="234" height="78" rx="5" class="box-r" />
+  <text x="30" y="324" class="hr">① 객체 저장 ↔ DB 경계 (Outbox 밖)</text>
+  <text x="30" y="343" class="sr">원본 저장 직후 DB 기록 실패 시</text>
+  <text x="30" y="358" class="sr">고아 파일 발생 → 미완료 상태 확인·</text>
+  <text x="30" y="373" class="sr">기존 객체 재사용 및 정리 배치 필요</text>
+
+  <rect x="263" y="304" width="234" height="78" rx="5" class="box-r" />
+  <text x="275" y="324" class="hr">② DB ↔ 발행 (Outbox 보호 구간)</text>
+  <text x="275" y="343" class="sr">업무 기록과 이벤트를 한 트랜잭션에</text>
+  <text x="275" y="358" class="sr">묶어 저장 → 발행 직전 종료돼도</text>
+  <text x="275" y="373" class="sr">미발행 기록이 남아 재시도 가능</text>
+
+  <rect x="508" y="304" width="234" height="78" rx="5" class="box-r" />
+  <text x="520" y="324" class="hr">③ 발행 성공 후 완료 표시 전 종료</text>
+  <text x="520" y="343" class="sr">같은 이벤트가 재발행될 수 있음 →</text>
+  <text x="520" y="358" class="sr">작업 ID 기준 멱등성 처리 필수</text>
+  <text x="520" y="373" class="sr">(재판독은 새 작업 ID로 분리)</text>
+</svg>

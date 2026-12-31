@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 364" width="100%">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; }
+      .panel { fill: #f9fafb; stroke: #e5e7eb; stroke-width: 1.2; }
+      .box { fill: #f3f4f6; stroke: #4b5563; stroke-width: 1.3; }
+      .box-b { fill: #eff6ff; stroke: #2563eb; stroke-width: 1.4; }
+      .box-r { fill: #fef2f2; stroke: #dc2626; stroke-width: 1.4; }
+      .box-g { fill: #ecfdf5; stroke: #059669; stroke-width: 1.5; }
+      .bar-r { fill: #ef4444; }
+      .bar-g { fill: #10b981; }
+      .bar-bg { fill: #e5e7eb; }
+      .conn { stroke: #374151; stroke-width: 1.4; fill: none; }
+      .conn-b { stroke: #2563eb; stroke-width: 1.4; fill: none; }
+      .conn-g { stroke: #059669; stroke-width: 1.5; fill: none; }
+      .title { font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", sans-serif; font-size: 13px; font-weight: 700; fill: #111827; }
+      .h { font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", sans-serif; font-size: 11px; font-weight: 700; fill: #111827; }
+      .hb { font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", sans-serif; font-size: 10.5px; font-weight: 700; fill: #1d4ed8; }
+      .hr { font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", sans-serif; font-size: 10.5px; font-weight: 700; fill: #b91c1c; }
+      .hg { font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", sans-serif; font-size: 10.5px; font-weight: 700; fill: #047857; }
+      .s { font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", sans-serif; font-size: 9.5px; font-weight: 500; fill: #4b5563; }
+      .sw { font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", sans-serif; font-size: 9.5px; font-weight: 700; fill: #ffffff; }
+    </style>
+    <marker id="arr" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto">
+      <polygon points="0 0, 7 2.5, 0 5" fill="#374151" />
+    </marker>
+    <marker id="arr-b" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto">
+      <polygon points="0 0, 7 2.5, 0 5" fill="#2563eb" />
+    </marker>
+    <marker id="arr-g" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto">
+      <polygon points="0 0, 7 2.5, 0 5" fill="#059669" />
+    </marker>
+  </defs>
+
+  <rect width="760" height="364" class="bg" />
+
+  <!-- Top panel: DB Connection Budget -->
+  <rect x="18" y="14" width="724" height="162" rx="6" class="panel" />
+  <text x="34" y="37" class="title">① DB 연결 예산 계산 (인스턴스 10대 기준 · 가정 수치)</text>
+
+  <!-- Cloud Run block -->
+  <rect x="34" y="54" width="184" height="104" rx="5" class="box-b" />
+  <text x="126" y="75" text-anchor="middle" class="hb">Cloud Run (0~10대)</text>
+  <text x="126" y="90" text-anchor="middle" class="s">인스턴스당 동시 HTTP 요청 많음</text>
+  <rect x="46" y="102" width="48" height="24" rx="3" class="box" />
+  <text x="70" y="118" text-anchor="middle" class="s">풀 6</text>
+  <rect x="102" y="102" width="48" height="24" rx="3" class="box" />
+  <text x="126" y="118" text-anchor="middle" class="s">풀 6</text>
+  <rect x="158" y="102" width="48" height="24" rx="3" class="box" />
+  <text x="182" y="118" text-anchor="middle" class="s">... ×10</text>
+  <text x="126" y="145" text-anchor="middle" class="s">급증 시 최대 수 일시 초과 가능</text>
+
+  <!-- Comparison Bars -->
+  <text x="242" y="70" class="hr">풀 10 × 10대 = 최대 100개 (예산 초과)</text>
+  <rect x="242" y="77" width="240" height="22" rx="3" class="bar-bg" />
+  <rect x="242" y="77" width="240" height="22" rx="3" class="bar-r" />
+  <line x1="434" y1="77" x2="434" y2="99" stroke="#ffffff" stroke-width="1.8" stroke-dasharray="3 2" />
+  <text x="338" y="92" text-anchor="middle" class="sw">100 / 예산 80 (+20 부족)</text>
+
+  <text x="242" y="118" class="hg">풀 6 × 10대 = 최대 60개 (20개 여유)</text>
+  <rect x="242" y="125" width="240" height="22" rx="3" class="bar-bg" />
+  <rect x="242" y="125" width="144" height="22" rx="3" class="bar-g" />
+  <line x1="434" y1="125" x2="434" y2="152" stroke="#1d4ed8" stroke-width="1.6" stroke-dasharray="4 2" />
+  <text x="314" y="140" text-anchor="middle" class="sw">60 / 80</text>
+
+  <text x="434" y="164" text-anchor="middle" class="hb">웹 예산 80</text>
+
+  <!-- MySQL DB block -->
+  <rect x="514" y="54" width="210" height="104" rx="5" class="box" />
+  <text x="619" y="75" text-anchor="middle" class="h">MySQL DB (최대 100개 가정)</text>
+  <rect x="530" y="88" width="178" height="24" rx="3" fill="#d1d5db" stroke="#6b7280" stroke-width="1" />
+  <text x="619" y="104" text-anchor="middle" class="s">관리자 · 기타 서비스 예약: 20개</text>
+  <rect x="530" y="120" width="178" height="28" rx="3" fill="#dbeafe" stroke="#2563eb" stroke-width="1.2" />
+  <text x="619" y="138" text-anchor="middle" class="hb">웹 서비스 할당 예산: 80개</text>
+
+  <line x1="484" y1="136" x2="510" y2="136" class="conn-g" marker-end="url(#arr-g)" />
+
+  <!-- Bottom panel: Post-Recovery Backlog Drain -->
+  <rect x="18" y="192" width="724" height="156" rx="6" class="panel" />
+  <text x="34" y="215" class="title">② 장애 복구 후 밀린 작업 해소 계산 (일정 유입·추가 실패 없음 가정)</text>
+
+  <rect x="34" y="232" width="184" height="40" rx="5" class="box" />
+  <text x="126" y="250" text-anchor="middle" class="h">신규 작업 유입</text>
+  <text x="126" y="265" text-anchor="middle" class="s">초당 100건</text>
+
+  <rect x="34" y="284" width="184" height="42" rx="5" class="box-r" />
+  <text x="126" y="302" text-anchor="middle" class="hr">밀린 작업 (10분 장애)</text>
+  <text x="126" y="317" text-anchor="middle" class="s">100건/초 × 600초 = 60,000건</text>
+
+  <!-- Converging arrows -->
+  <path d="M 218 252 L 240 252 L 240 272 L 258 272" class="conn" marker-end="url(#arr)" />
+  <path d="M 218 305 L 240 305 L 240 286 L 258 286" class="conn" marker-end="url(#arr)" />
+
+  <!-- Backpressure box -->
+  <rect x="261" y="248" width="144" height="62" rx="5" class="box-b" />
+  <text x="333" y="274" text-anchor="middle" class="hb">처리량 제한</text>
+  <text x="333" y="290" text-anchor="middle" class="s">Backpressure · 우선순위</text>
+
+  <line x1="405" y1="279" x2="432" y2="279" class="conn-b" marker-end="url(#arr-b)" />
+
+  <!-- Capacity box -->
+  <rect x="435" y="248" width="146" height="62" rx="5" class="box" />
+  <text x="508" y="271" text-anchor="middle" class="h">총 안전 처리 능력</text>
+  <text x="508" y="288" text-anchor="middle" class="hb">초당 120건</text>
+  <text x="508" y="303" text-anchor="middle" class="s">120 − 신규 100 = 20건/초</text>
+
+  <line x1="581" y1="279" x2="606" y2="279" class="conn-g" marker-end="url(#arr-g)" />
+
+  <!-- Result box -->
+  <rect x="609" y="242" width="115" height="74" rx="5" class="box-g" />
+  <text x="666" y="266" text-anchor="middle" class="hg">해소 여유</text>
+  <text x="666" y="282" text-anchor="middle" class="h">초당 20건</text>
+  <text x="666" y="301" text-anchor="middle" class="hg">해소 50분</text>
+
+  <text x="34" y="340" class="s">※ DB 연결 수와 초당 작업 처리량은 서로 다른 예산입니다. 직접 환산하지 않고 각각 측정해 관리합니다.</text>
+</svg>

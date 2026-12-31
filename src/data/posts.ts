@@ -2,6 +2,51 @@
 // src/pages/posts/<slug>.md (한국어)와 src/pages/en/posts/<slug>.md (영어)를 만듭니다.
 export const posts = [
   {
+    slug: '19-scaling-servers-kills-db-connection-pool-backpressure',
+    category: 'Architecture',
+    date: '2026.12.31',
+    ko: {
+      title: '사용자가 100배 늘었는데, 서버를 100배 늘리면 왜 더 빨리 죽을까?',
+      summary:
+        'Cloud Run 자동 확장에서 시작해 DB 커넥션 풀 예산, 백프레셔, 그리고 장애 복구 후 밀린 작업 계산까지',
+    },
+    en: {
+      title: 'Traffic Grew 100x—So Why Does Scaling Servers 100x Crash Faster?',
+      summary:
+        'From Cloud Run autoscaling to DB connection pool budgets, backpressure, and post-outage backlog drain math',
+    },
+  },
+  {
+    slug: '18-daily-backups-three-day-outage-rto-rpo',
+    category: 'Architecture',
+    date: '2026.12.31',
+    ko: {
+      title: '백업을 매일 했는데, 왜 회사는 사흘 동안 업무를 못 했을까?',
+      summary:
+        'GitHub의 43초 네트워크 장애와 24시간 복구에서 배운 RTO·RPO, HA와 DR, 그리고 시점이 어긋난 데이터 정합성',
+    },
+    en: {
+      title: 'We Backed Up Every Day—So Why Was Operations Frozen for Three Days?',
+      summary:
+        "Lessons from GitHub's 43-second outage and 24-hour recovery: RTO/RPO, HA vs. DR, and cross-store point-in-time skew",
+    },
+  },
+  {
+    slug: '17-saved-photo-missing-ai-job-outbox',
+    category: 'Architecture',
+    date: '2026.12.31',
+    ko: {
+      title: '사진은 분명히 저장됐는데, 왜 AI는 영원히 분석을 시작하지 않았을까?',
+      summary:
+        'Pub/Sub에서 시작해 이중 쓰기 문제, Transactional Outbox, 그리고 멱등성으로 돌아본 작업 누락 방지 설계',
+    },
+    en: {
+      title: 'The Photo Was Clearly Saved—So Why Did the AI Never Start Analyzing It?',
+      summary:
+        'From Pub/Sub to dual writes, Transactional Outbox, and idempotency: preventing silent job loss across stores',
+    },
+  },
+  {
     slug: '16-why-enterprise-ai-dies-after-demo',
     category: 'Architecture',
     date: '2026.12.27',

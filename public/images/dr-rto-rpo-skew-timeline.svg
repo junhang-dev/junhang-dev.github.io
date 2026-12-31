@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 350" width="100%">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; }
+      .panel { fill: #f9fafb; stroke: #e5e7eb; stroke-width: 1.2; }
+      .box { fill: #f3f4f6; stroke: #4b5563; stroke-width: 1.3; }
+      .box-b { fill: #eff6ff; stroke: #2563eb; stroke-width: 1.3; }
+      .box-r { fill: #fef2f2; stroke: #dc2626; stroke-width: 1.4; }
+      .box-g { fill: #ecfdf5; stroke: #059669; stroke-width: 1.5; }
+      .skew { fill: #fee2e2; stroke: #dc2626; stroke-width: 1; stroke-dasharray: 4 2; opacity: 0.7; }
+      .axis { stroke: #374151; stroke-width: 2; }
+      .conn { stroke: #374151; stroke-width: 1.4; fill: none; }
+      .conn-g { stroke: #059669; stroke-width: 1.5; fill: none; }
+      .title { font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", sans-serif; font-size: 13px; font-weight: 700; fill: #111827; }
+      .h { font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", sans-serif; font-size: 11px; font-weight: 700; fill: #111827; }
+      .hb { font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", sans-serif; font-size: 10.5px; font-weight: 700; fill: #1d4ed8; }
+      .hr { font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", sans-serif; font-size: 10.5px; font-weight: 700; fill: #b91c1c; }
+      .hg { font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", sans-serif; font-size: 10.5px; font-weight: 700; fill: #047857; }
+      .s { font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", sans-serif; font-size: 9.5px; font-weight: 500; fill: #4b5563; }
+    </style>
+    <marker id="arr" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto">
+      <polygon points="0 0, 7 2.5, 0 5" fill="#374151" />
+    </marker>
+    <marker id="arr-g" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto">
+      <polygon points="0 0, 7 2.5, 0 5" fill="#059669" />
+    </marker>
+  </defs>
+
+  <rect width="760" height="350" class="bg" />
+
+  <!-- Top panel: Timeline -->
+  <rect x="18" y="14" width="724" height="176" rx="6" class="panel" />
+  <text x="34" y="36" class="title">가상 제조사 A사 복구 타임라인 (모든 수치·시각은 가정)</text>
+
+  <!-- Skew zone highlight between 00:00 (x=100) and 02:00 (x=280) -->
+  <rect x="100" y="64" width="180" height="36" rx="3" class="skew" />
+  <text x="190" y="80" text-anchor="middle" class="hr">시점 불일치 2시간</text>
+  <text x="190" y="94" text-anchor="middle" class="s">DB 기록 있음 · 사진 원본 없음</text>
+
+  <!-- Main axis -->
+  <line x1="56" y1="108" x2="710" y2="108" class="axis" marker-end="url(#arr)" />
+
+  <!-- Markers -->
+  <!-- 00:00 -->
+  <circle cx="100" cy="108" r="5" fill="#2563eb" />
+  <text x="100" y="56" text-anchor="middle" class="hb">00:00 사진 복구점</text>
+
+  <!-- 02:00 -->
+  <circle cx="280" cy="108" r="5" fill="#374151" />
+  <text x="280" y="56" text-anchor="middle" class="h">02:00 DB 복구점</text>
+
+  <!-- 03:00 -->
+  <circle cx="370" cy="108" r="6" fill="#dc2626" />
+  <text x="370" y="56" text-anchor="middle" class="hr">03:00 장애 발생</text>
+
+  <!-- 07:00 -->
+  <circle cx="662" cy="108" r="5" fill="#059669" />
+  <text x="662" y="56" text-anchor="middle" class="hg">07:00 목표 복구</text>
+
+  <!-- Brackets below axis -->
+  <!-- DB RPO 1h: 280..370 -->
+  <path d="M 280 116 L 280 126 L 370 126 L 370 116" fill="none" stroke="#2563eb" stroke-width="1.4" />
+  <text x="325" y="140" text-anchor="middle" class="hb">DB RPO 1시간</text>
+
+  <!-- Photo RPO 3h: 100..370 -->
+  <path d="M 100 148 L 100 158 L 370 158 L 370 148" fill="none" stroke="#dc2626" stroke-width="1.5" />
+  <text x="235" y="173" text-anchor="middle" class="hr">사진 RPO 3시간 (가정 목표 1시간 초과)</text>
+
+  <!-- Inspection RTO 4h: 370..662 -->
+  <path d="M 370 116 L 370 126 L 662 126 L 662 116" fill="none" stroke="#059669" stroke-width="1.5" />
+  <text x="516" y="140" text-anchor="middle" class="hg">검사 업무 RTO 4시간 (가정)</text>
+  <text x="516" y="160" text-anchor="middle" class="s">현실에서는 대조·재검사 때문에 사흘 지연</text>
+
+  <!-- Bottom panel: Business dependency -->
+  <rect x="18" y="206" width="724" height="130" rx="6" class="panel" />
+  <text x="34" y="226" class="title">출하 승인까지의 업무 의존 관계</text>
+
+  <rect x="34" y="236" width="176" height="27" rx="4" class="box" />
+  <text x="122" y="253" text-anchor="middle" class="h">사진 원본 (00:00 복원)</text>
+
+  <rect x="34" y="268" width="176" height="27" rx="4" class="box" />
+  <text x="122" y="285" text-anchor="middle" class="h">판독·사람 승인 DB (02:00)</text>
+
+  <rect x="34" y="300" width="176" height="27" rx="4" class="box-b" />
+  <text x="122" y="317" text-anchor="middle" class="hb">현장 임시 수동 기록</text>
+
+  <!-- Arrows into Reconciliation -->
+  <path d="M 210 249 L 236 249 L 236 274 L 254 274" class="conn" marker-end="url(#arr)" />
+  <line x1="210" y1="281" x2="254" y2="281" class="conn" marker-end="url(#arr)" />
+  <path d="M 210 313 L 236 313 L 236 289 L 254 289" class="conn" marker-end="url(#arr)" />
+
+  <rect x="257" y="256" width="166" height="50" rx="5" class="box-r" />
+  <text x="340" y="278" text-anchor="middle" class="hr">데이터 대조 · 재검사</text>
+  <text x="340" y="294" text-anchor="middle" class="s">ID · 해시 · 판정 이력 확인</text>
+
+  <line x1="423" y1="281" x2="454" y2="281" class="conn" marker-end="url(#arr)" />
+
+  <rect x="457" y="256" width="122" height="50" rx="5" class="box" />
+  <text x="518" y="278" text-anchor="middle" class="h">검사 최종 승인</text>
+  <text x="518" y="294" text-anchor="middle" class="s">미검증 건 출하 보류</text>
+
+  <line x1="579" y1="281" x2="610" y2="281" class="conn-g" marker-end="url(#arr-g)" />
+
+  <rect x="613" y="256" width="110" height="50" rx="5" class="box-g" />
+  <text x="668" y="278" text-anchor="middle" class="hg">출하 업무 재개</text>
+  <text x="668" y="294" text-anchor="middle" class="s">실제 복구 완료 시점</text>
+</svg>
